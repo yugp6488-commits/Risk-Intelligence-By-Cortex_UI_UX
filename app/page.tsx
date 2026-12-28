@@ -12,6 +12,7 @@ import { DashboardShowcase } from "@/components/DashboardShowcase";
 import { CortexBotSection } from "@/components/CortexBotSection";
 import { ThreatMarqueeSection } from "@/components/ThreatMarqueeSection";
 import { TechStackSection } from "@/components/TechStackSection";
+import { PriorisFooter } from "@/components/PriorisFooter";
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
@@ -28,7 +29,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="relative min-h-screen bg-background">
+    <main id="top" className="relative min-h-screen bg-background">
       {/* Separate edge-aligned upper navbar (choreographs in as the loader curtain lifts) */}
       <Navbar revealed={heroRevealed} />
 
@@ -351,17 +352,8 @@ export default function HomePage() {
       {/* Tech Stack Layer — light-green shade, fine 18px grid, star-pattern orbit & 3 rolling stack bars */}
       <TechStackSection />
 
-      {/* Minimal Architectural Footer */}
-      <footer className="border-b border-border bg-background px-6 py-8 md:px-10">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 sm:flex-row">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            PRIORIS by Cortex — AI Exposure Intelligence
-          </span>
-          <span className="font-mono text-xs text-muted-foreground">
-            Dashboard access provisioned on service request
-          </span>
-        </div>
-      </footer>
+      {/* Closing Ticket Stub Footer — obsidian dark + interactive light-green Prioris halftone ticket */}
+      <PriorisFooter />
 
       {/* Replay Loader control */}
       <motion.button
