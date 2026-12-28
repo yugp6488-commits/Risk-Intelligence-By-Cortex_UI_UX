@@ -7,21 +7,27 @@ import { ArrowDown } from "lucide-react";
 import { GlyphBackground } from "@/components/ui/backgrounds-glyph";
 
 type LoadingScreenProps = {
+  onExitStart?: () => void;
   onComplete?: () => void;
 };
 
-export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const scrimRef = React.useRef<HTMLDivElement>(null);
   const line1Ref = React.useRef<HTMLParagraphElement>(null);
   const line2Ref = React.useRef<HTMLHeadingElement>(null);
   const highlightRef = React.useRef<HTMLSpanElement>(null);
   const cueRef = React.useRef<HTMLButtonElement>(null);
+  const onExitStartRef = React.useRef(onExitStart);
   const onCompleteRef = React.useRef(onComplete);
 
   const readyToScrollRef = React.useRef(false);
   const exitingRef = React.useRef(false);
   const [shaderPaused, setShaderPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    onExitStartRef.current = onExitStart;
+  }, [onExitStart]);
 
   React.useEffect(() => {
     onCompleteRef.current = onComplete;
@@ -52,6 +58,10 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       },
       0,
     );
+
+    tl.add(() => {
+      onExitStartRef.current?.();
+    }, 0.16);
 
     tl.to(
       overlayRef.current,

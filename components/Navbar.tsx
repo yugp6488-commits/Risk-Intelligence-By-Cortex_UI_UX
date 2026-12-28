@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { ArrowUpRight, Bot } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -16,11 +17,20 @@ const NAV_LINKS = [
   { label: "Pricing", href: "#pricing" },
 ] as const;
 
-export function Navbar() {
+type NavbarProps = {
+  revealed?: boolean;
+};
+
+export function Navbar({ revealed = true }: NavbarProps) {
   const [active, setActive] = React.useState<string>("Solutions");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-20 border-b border-border/80 bg-background/80 px-6 backdrop-blur-md md:px-10">
+    <motion.header
+      initial={{ y: -18, opacity: 0 }}
+      animate={revealed ? { y: 0, opacity: 1 } : { y: -18, opacity: 0 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-0 z-40 h-20 border-b border-border/80 bg-background/80 px-6 backdrop-blur-md md:px-10"
+    >
       <div className="relative flex h-full w-full items-center justify-between gap-4">
         {/* Left edge: Prioris by Cortex */}
         <Link
@@ -79,14 +89,29 @@ export function Navbar() {
             >
               Log in
             </Link>
-            <Link
-              href="#cortex-bot"
-              className="absolute right-0 top-full mt-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/95 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground backdrop-blur-md transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
+            <motion.div
+              initial={{ opacity: 0, y: -6, scale: 0.94 }}
+              animate={
+                revealed
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: -6, scale: 0.94 }
+              }
+              transition={{
+                duration: 0.5,
+                delay: 0.28,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="absolute right-0 top-full mt-3"
             >
-              <span className="size-1.5 rounded-full bg-brand" />
-              <Bot className="size-3 text-foreground" aria-hidden="true" />
-              <span>Cortex Bot</span>
-            </Link>
+              <Link
+                href="#cortex-bot"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/95 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground backdrop-blur-md transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
+              >
+                <span className="size-1.5 rounded-full bg-brand" />
+                <Bot className="size-3 text-foreground" aria-hidden="true" />
+                <span>Cortex Bot</span>
+              </Link>
+            </motion.div>
           </div>
           <Link
             href="#launch"
@@ -97,6 +122,6 @@ export function Navbar() {
           </Link>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }
