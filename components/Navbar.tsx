@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { ArrowUpRight, Bot } from "lucide-react";
 
@@ -9,12 +10,12 @@ import { cn } from "@/lib/utils";
 import { PriorisLogoMark } from "@/components/PriorisLogoMark";
 
 const NAV_LINKS = [
-  { label: "Platform", href: "#platform" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Why Prioris", href: "#why-prioris" },
-  { label: "Resources", href: "#resources" },
-  { label: "Company", href: "#company" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Platform", href: "/#platform" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Why Prioris", href: "/#threats" },
+  { label: "Resources", href: "/#tech-stack" },
+  { label: "Company", href: "/#footer" },
+  { label: "Pricing", href: "/pricing" },
 ] as const;
 
 type NavbarProps = {
@@ -22,7 +23,16 @@ type NavbarProps = {
 };
 
 export function Navbar({ revealed = true }: NavbarProps) {
-  const [active, setActive] = React.useState<string>("Solutions");
+  const pathname = usePathname();
+  const [active, setActive] = React.useState<string>(
+    pathname === "/pricing" ? "Pricing" : "Solutions",
+  );
+
+  React.useEffect(() => {
+    if (pathname === "/pricing") {
+      setActive("Pricing");
+    }
+  }, [pathname]);
 
   return (
     <motion.header
@@ -54,7 +64,10 @@ export function Navbar({ revealed = true }: NavbarProps) {
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 rounded-full border border-border bg-card/95 px-6 py-2 shadow-token xl:flex"
         >
           {NAV_LINKS.map((item) => {
-            const isActive = active === item.label;
+            const isActive =
+              item.href === "/pricing"
+                ? pathname === "/pricing"
+                : active === item.label && pathname !== "/pricing";
             return (
               <Link
                 key={item.label}
@@ -96,7 +109,7 @@ export function Navbar({ revealed = true }: NavbarProps) {
             }}
           >
             <Link
-              href="#cortex-bot"
+              href="/#cortex-bot"
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
             >
               <span className="size-1.5 rounded-full bg-brand" />
@@ -105,13 +118,13 @@ export function Navbar({ revealed = true }: NavbarProps) {
             </Link>
           </motion.div>
           <Link
-            href="#login"
+            href="/#login"
             className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             Log in
           </Link>
           <Link
-            href="#launch"
+            href="/pricing"
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90"
           >
             Launch Prioris

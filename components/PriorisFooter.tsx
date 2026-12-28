@@ -13,25 +13,25 @@ import TicketStubFooter, {
  */
 
 const FOOTER_SECTIONS: StubLink[] = [
-  { label: "Intro", href: "#top" },
-  { label: "Architecture", href: "#platform" },
-  { label: "Dashboard", href: "#solutions" },
-  { label: "Cortex Bot", href: "#cortex-bot" },
-  { label: "Threat Surface", href: "#threats" },
-  { label: "Tech Stack", href: "#tech-stack" },
-  // Add planned team sections here later (e.g., Pricing, Case Studies, Security)
+  { label: "Intro", href: "/#top" },
+  { label: "Architecture", href: "/#platform" },
+  { label: "Dashboard", href: "/#solutions" },
+  { label: "Cortex Bot", href: "/#cortex-bot" },
+  { label: "Threat Surface", href: "/#threats" },
+  { label: "Tech Stack", href: "/#tech-stack" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 const FOOTER_LINK_GROUPS: StubLinkGroup[] = [
   {
     title: "Platform",
     links: [
-      { label: "Exposure Engine", href: "#platform" },
-      { label: "Client Dashboard", href: "#solutions" },
-      { label: "Cortex Bot Guide", href: "#cortex-bot" },
-      { label: "Threat Feed", href: "#threats" },
-      { label: "Architecture Stack", href: "#tech-stack" },
-      { label: "Docs (TBD)", href: "#" },
+      { label: "Exposure Engine", href: "/#platform" },
+      { label: "Client Dashboard", href: "/#solutions" },
+      { label: "Cortex Bot Guide", href: "/#cortex-bot" },
+      { label: "Threat Feed", href: "/#threats" },
+      { label: "Architecture Stack", href: "/#tech-stack" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   {
