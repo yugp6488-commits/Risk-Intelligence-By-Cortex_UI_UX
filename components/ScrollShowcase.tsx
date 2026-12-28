@@ -153,19 +153,19 @@ export function ScrollShowcase() {
 
   return (
     <section id="platform" className="relative w-full bg-background">
-      {/* Section Header Layer — pinned for ~1-2 scrolls before entering the 3-column stage */}
+      {/* Section Header Layer — full-height pinned band with tight top spacing (zero gap above or below) */}
       <div
         ref={headerRef}
-        className="relative h-[165vh] w-full border-t border-b border-border"
+        className="relative h-[135vh] w-full border-b border-border bg-background"
       >
         <motion.div
           style={{ backgroundColor: headerBg }}
-          className="sticky top-20 flex h-[calc(100vh-5rem)] w-full flex-col items-center justify-center overflow-hidden px-6 text-center md:px-10"
+          className="sticky top-20 flex h-[calc(100vh-5rem)] w-full flex-col items-center justify-start overflow-hidden px-6 pt-16 text-center sm:pt-20 md:px-10 md:pt-24"
         >
           {/* Faint architectural grid behind the pinned headline */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-line-grid-subtle [mask-image:radial-gradient(ellipse_62%_58%_at_50%_50%,black_25%,transparent_100%)]"
+            className="pointer-events-none absolute inset-0 bg-line-grid-subtle [mask-image:radial-gradient(ellipse_62%_64%_at_50%_40%,black_28%,transparent_100%)]"
           />
 
           <motion.div
@@ -179,15 +179,15 @@ export function ScrollShowcase() {
             <p className="font-mono text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
               01 // Exposure Architecture
             </p>
-            <h2 className="mt-6 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+            <h2 className="mt-5 font-serif text-4xl font-bold leading-[1.18] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
               Exposure management
               <br />
               for the{" "}
-              <span className="inline-block rounded-sm bg-brand px-3.5 py-0.5 text-brand-foreground">
+              <span className="mt-1 inline-block rounded-sm bg-brand px-3.5 py-0.5 leading-[1.08] text-brand-foreground">
                 AI era
               </span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
               Scroll through the three layers below to watch Prioris assemble
               from the inner priority signal into full attack-surface lock-on.
             </p>
