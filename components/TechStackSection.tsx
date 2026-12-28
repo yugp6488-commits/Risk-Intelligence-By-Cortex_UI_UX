@@ -253,25 +253,25 @@ export function TechStackSection() {
           const tween =
             bar.direction === "left"
               ? gsap.fromTo(
-                  track,
-                  { xPercent: 0 },
-                  {
-                    xPercent: -50,
-                    duration: bar.duration,
-                    ease: "none",
-                    repeat: -1,
-                  },
-                )
+                track,
+                { xPercent: 0 },
+                {
+                  xPercent: -50,
+                  duration: bar.duration,
+                  ease: "none",
+                  repeat: -1,
+                },
+              )
               : gsap.fromTo(
-                  track,
-                  { xPercent: -50 },
-                  {
-                    xPercent: 0,
-                    duration: bar.duration,
-                    ease: "none",
-                    repeat: -1,
-                  },
-                );
+                track,
+                { xPercent: -50 },
+                {
+                  xPercent: 0,
+                  duration: bar.duration,
+                  ease: "none",
+                  repeat: -1,
+                },
+              );
           tweensRef.current.push(tween);
         }
 
@@ -450,7 +450,7 @@ export function TechStackSection() {
             })}
           </div>
 
-          {/* Outer Counter-Rotating Ring: 8 Infrastructure Nodes (CCW, text stays upright) */}
+          {/* Outer Counter-Rotating Ring: 8 Infrastructure Nodes (CCW,  stays upright) */}
           <div className="orbit-ccw pointer-events-none absolute inset-0">
             <svg
               viewBox="0 0 100 100"
@@ -497,6 +497,8 @@ export function TechStackSection() {
                       onClick={() => setSelectedNode(node)}
                       onMouseEnter={() => setSelectedNode(node)}
                       className={cn(
+
+
                         "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
                         isActive
                           ? "border-foreground bg-card ring-1 ring-brand"
