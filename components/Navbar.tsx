@@ -12,7 +12,7 @@ import { PriorisLogoMark } from "@/components/PriorisLogoMark";
 const NAV_LINKS = [
   { label: "Platform", href: "/#platform" },
   { label: "Solutions", href: "/#solutions" },
-  { label: "Why Prioris", href: "/#threats" },
+  { label: "Why Prioris", href: "/#why-prioris" },
   { label: "Resources", href: "/#tech-stack" },
   { label: "Company", href: "/#footer" },
   { label: "Pricing", href: "/pricing" },

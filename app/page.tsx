@@ -11,7 +11,9 @@ import { ScrollShowcase } from "@/components/ScrollShowcase";
 import { DashboardShowcase } from "@/components/DashboardShowcase";
 import { CortexBotSection } from "@/components/CortexBotSection";
 import { ThreatMarqueeSection } from "@/components/ThreatMarqueeSection";
+import ClientFeedback from "@/components/ui/testimonial";
 import { TechStackSection } from "@/components/TechStackSection";
+import { PriorisFaqSection } from "@/components/PriorisFaqSection";
 import { PriorisFooter } from "@/components/PriorisFooter";
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
@@ -349,10 +351,16 @@ export default function HomePage() {
       {/* Threat Marquee Layer — 4 counter-scrolling red exposure rows + centered Prioris filter */}
       <ThreatMarqueeSection />
 
+      {/* Industry Signals Bento — counter-scrolling real AI exploit reports + static PHP-CGI headline */}
+      <ClientFeedback />
+
       {/* Tech Stack Layer — light-green shade, fine 18px grid, star-pattern orbit & 3 rolling stack bars */}
       <TechStackSection />
 
-      {/* Closing Ticket Stub Footer — obsidian dark + interactive light-green Prioris halftone ticket */}
+      {/* Slit Type FAQ Layer — ink-flood ruled accordion with search, category chips & ticker */}
+      <PriorisFaqSection />
+
+      {/* Closing Ticket Stub Footer — obsidian dark + half-cropped dot-pattern Prioris wordmark */}
       <PriorisFooter />
 
       {/* Replay Loader control */}

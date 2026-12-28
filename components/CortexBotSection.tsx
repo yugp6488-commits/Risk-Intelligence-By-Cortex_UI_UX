@@ -1,7 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { ArrowUp, Bot, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -51,6 +58,7 @@ const GUIDE_ITEMS: readonly GuideItem[] = [
 
 export function CortexBotSection() {
   const sectionRef = React.useRef<HTMLElement>(null);
+  const manualOverrideRef = React.useRef(false);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [typedPlaceholder, setTypedPlaceholder] = React.useState("");
   const [isDeleting, setIsDeleting] = React.useState(false);
@@ -60,25 +68,45 @@ export function CortexBotSection() {
     answer: string;
   } | null>(null);
 
-  // Matching Layer-1 multi-plane scroll depth parallax
+  // Extended pinned scrolling event (~250vh) walking through all 4 prioritization guide prompts
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end start"],
+    offset: ["start start", "end end"],
   });
   const smoothScroll = useSpring(scrollYProgress, {
     stiffness: 110,
     damping: 26,
     mass: 0.35,
   });
-  const gridScale = useTransform(smoothScroll, [0, 1], [0.96, 1.16]);
-  const gridY = useTransform(smoothScroll, [0, 1], [38, -46]);
-  const orbY = useTransform(smoothScroll, [0, 1], [-48, 64]);
-  const orbScale = useTransform(smoothScroll, [0, 0.5, 1], [0.85, 1.2, 0.96]);
-  const headingY = useTransform(smoothScroll, [0, 0.5, 1], [34, 0, -28]);
-  const headingScale = useTransform(smoothScroll, [0, 0.45, 1], [0.95, 1.02, 0.98]);
-  const consoleY = useTransform(smoothScroll, [0, 0.5, 1], [54, 0, -24]);
-  const consoleScale = useTransform(smoothScroll, [0, 0.42, 1], [0.95, 1, 0.985]);
-  const chipsY = useTransform(smoothScroll, [0, 0.55, 1], [32, 0, -14]);
+
+  // Step through the 4 bot guide prompts automatically as the user scrolls
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (manualOverrideRef.current || inputValue.length > 0) return;
+    const nextIdx =
+      latest < 0.25 ? 0 : latest < 0.5 ? 1 : latest < 0.75 ? 2 : 3;
+    if (nextIdx !== selectedIndex) {
+      setCustomReply(null);
+      setSelectedIndex(nextIdx);
+      setTypedPlaceholder(GUIDE_ITEMS[nextIdx]!.prompt);
+      setIsDeleting(false);
+    }
+  });
+
+  const gridScale = useTransform(smoothScroll, [0, 1], [1, 1.18]);
+  const gridY = useTransform(smoothScroll, [0, 1], [24, -44]);
+  const orbY = useTransform(smoothScroll, [0, 1], [-36, 56]);
+  const orbScale = useTransform(smoothScroll, [0, 0.5, 1], [0.9, 1.2, 0.98]);
+  const headingY = useTransform(smoothScroll, [0, 0.5, 1], [18, 0, -18]);
+  const headingScale = useTransform(smoothScroll, [0, 0.5, 1], [0.97, 1.02, 0.98]);
+  const consoleY = useTransform(smoothScroll, [0, 0.5, 1], [28, 0, -16]);
+  const consoleScale = useTransform(smoothScroll, [0, 0.5, 1], [0.97, 1, 0.985]);
+  const chipsY = useTransform(smoothScroll, [0, 0.5, 1], [18, 0, -10]);
+  const progressScaleX = useTransform(smoothScroll, [0, 1], [0, 1]);
+  const bgShade = useTransform(
+    smoothScroll,
+    [0, 0.5, 1],
+    ["oklch(0.99 0 0)", "oklch(0.972 0.004 148)", "oklch(0.955 0.008 148)"],
+  );
 
   const activeItem = GUIDE_ITEMS[selectedIndex]!;
 
@@ -110,10 +138,14 @@ export function CortexBotSection() {
   }, [typedPlaceholder, isDeleting, activeItem.prompt, inputValue.length]);
 
   const handleChipClick = (idx: number) => {
+    manualOverrideRef.current = true;
     setCustomReply(null);
     setSelectedIndex(idx);
     setTypedPlaceholder(GUIDE_ITEMS[idx]!.prompt);
     setIsDeleting(false);
+    window.setTimeout(() => {
+      manualOverrideRef.current = false;
+    }, 1400);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -151,9 +183,29 @@ export function CortexBotSection() {
     <section
       id="cortex-bot"
       ref={sectionRef}
-      className="relative w-full overflow-hidden border-b border-border bg-background px-6 py-24 md:px-10 md:py-32"
+      className="relative h-[250vh] w-full border-b border-border bg-background"
     >
-      {/* Background depth plane: drifting radial brand aura (zero GPU blur cost) */}
+      <motion.div
+        style={{ backgroundColor: bgShade }}
+        className="sticky top-20 flex h-[calc(100vh-5rem)] w-full flex-col justify-center overflow-hidden px-6 py-8 md:px-10"
+      >
+        {/* Top scroll progress hairline */}
+        <div className="absolute inset-x-0 top-0 h-px bg-border">
+          <motion.div
+            style={{ scaleX: progressScaleX, transformOrigin: "left center" }}
+            className="h-[2px] w-full -translate-y-px bg-brand"
+          />
+        </div>
+
+        {/* Scroll step indicator */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-6 top-5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground md:right-10"
+        >
+          GUIDE 0{selectedIndex + 1} / 0{GUIDE_ITEMS.length}
+        </span>
+
+        {/* Background depth plane: drifting radial brand aura (zero GPU blur cost) */}
       <motion.div
         aria-hidden="true"
         style={{ y: orbY, scale: orbScale }}
@@ -337,6 +389,7 @@ export function CortexBotSection() {
           })}
         </motion.div>
       </div>
+      </motion.div>
     </section>
   );
 }

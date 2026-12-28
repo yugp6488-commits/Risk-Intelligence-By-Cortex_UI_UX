@@ -19,6 +19,7 @@ const FOOTER_SECTIONS: StubLink[] = [
   { label: "Cortex Bot", href: "/#cortex-bot" },
   { label: "Threat Surface", href: "/#threats" },
   { label: "Tech Stack", href: "/#tech-stack" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Pricing", href: "/pricing" },
 ];
 
