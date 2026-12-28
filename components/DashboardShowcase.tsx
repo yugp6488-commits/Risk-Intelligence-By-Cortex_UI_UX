@@ -131,7 +131,7 @@ export function DashboardShowcase() {
   const handleSelect = (idx: number) => {
     manualOverrideRef.current = true;
     setActiveIndex(idx);
-    // Re-enable scroll sync shortly after user finishes clicking
+
     window.setTimeout(() => {
       manualOverrideRef.current = false;
     }, 1200);
