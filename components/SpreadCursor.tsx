@@ -5,11 +5,9 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 
 const LIQUID_DROPS = [
   { size: 11, stiffness: 680, damping: 38, mass: 0.22, opacity: 1 },
-  { size: 9.5, stiffness: 460, damping: 32, mass: 0.34, opacity: 0.88 },
-  { size: 8, stiffness: 320, damping: 28, mass: 0.45, opacity: 0.72 },
-  { size: 6.5, stiffness: 230, damping: 24, mass: 0.56, opacity: 0.56 },
-  { size: 5, stiffness: 170, damping: 21, mass: 0.68, opacity: 0.42 },
-  { size: 3.5, stiffness: 125, damping: 18, mass: 0.8, opacity: 0.28 },
+  { size: 8.5, stiffness: 400, damping: 30, mass: 0.36, opacity: 0.78 },
+  { size: 6, stiffness: 250, damping: 25, mass: 0.5, opacity: 0.54 },
+  { size: 4, stiffness: 155, damping: 20, mass: 0.66, opacity: 0.32 },
 ] as const;
 
 type FluidDropProps = {

@@ -153,17 +153,17 @@ export function CortexBotSection() {
       ref={sectionRef}
       className="relative w-full overflow-hidden border-b border-border bg-background px-6 py-24 md:px-10 md:py-32"
     >
-      {/* Background depth plane: drifting radial brand aura */}
+      {/* Background depth plane: drifting radial brand aura (zero GPU blur cost) */}
       <motion.div
         aria-hidden="true"
         style={{ y: orbY, scale: orbScale }}
-        className="pointer-events-none absolute left-1/2 top-1/2 size-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl will-change-transform md:size-[620px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full will-change-transform md:size-[700px]"
       >
         <div
           className="size-full rounded-full"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklch, var(--brand) 26%, transparent) 0%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in oklch, var(--brand) 20%, transparent) 0%, color-mix(in oklch, var(--brand) 6%, transparent) 45%, transparent 72%)",
           }}
         />
       </motion.div>

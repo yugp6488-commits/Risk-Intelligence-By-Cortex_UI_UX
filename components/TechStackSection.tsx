@@ -298,6 +298,23 @@ export function TechStackSection() {
     };
   }, []);
 
+  // Pause GSAP rolling bars when scrolled off-screen to avoid wasting CPU
+  React.useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        tweensRef.current.forEach((tween) => {
+          if (entry?.isIntersecting) tween.resume();
+          else tween.pause();
+        });
+      },
+      { rootMargin: "120px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   const handleSlow = () => {
     tweensRef.current.forEach((t) =>
       gsap.to(t, { timeScale: 0.35, duration: 0.35, ease: "power2.out" }),
@@ -356,9 +373,9 @@ export function TechStackSection() {
             className="pointer-events-none absolute -inset-6 bg-line-grid-sm [mask-image:radial-gradient(circle_at_50%_50%,black_32%,transparent_70%)]"
           />
 
-          {/* Center Core: Clean Prioris Main Logo (no pulsing green dots around it) */}
+          {/* Center Core: Clean Prioris Main Logo (no pulsing green dots, no expensive backdrop blur) */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-            <div className="absolute size-36 rounded-full border border-border bg-card/90 backdrop-blur-md shadow-token" />
+            <div className="absolute size-36 rounded-full border border-border bg-card shadow-token" />
             <div className="relative scale-[0.42]">
               <PriorisHeroLogo showWordmark showPulse={false} />
             </div>
@@ -414,10 +431,10 @@ export function TechStackSection() {
                       onClick={() => setSelectedNode(node)}
                       onMouseEnter={() => setSelectedNode(node)}
                       className={cn(
-                        "cursor-pointer rounded-md border px-2.5 py-1.5 text-center backdrop-blur-md transition-colors shadow-token",
+                        "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
                         isActive
                           ? "border-foreground bg-card ring-1 ring-brand"
-                          : "border-brand-border bg-card/95 hover:border-foreground",
+                          : "border-brand-border bg-card hover:border-foreground",
                       )}
                     >
                       <span className="block whitespace-nowrap font-sans text-[11px] font-semibold text-foreground">
@@ -480,10 +497,10 @@ export function TechStackSection() {
                       onClick={() => setSelectedNode(node)}
                       onMouseEnter={() => setSelectedNode(node)}
                       className={cn(
-                        "cursor-pointer rounded-md border px-2.5 py-1.5 text-center backdrop-blur-md transition-colors shadow-token",
+                        "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
                         isActive
                           ? "border-foreground bg-card ring-1 ring-brand"
-                          : "border-border bg-card/90 hover:border-foreground/60",
+                          : "border-border bg-card hover:border-foreground/60",
                       )}
                     >
                       <span className="block whitespace-nowrap font-sans text-[11px] font-semibold text-foreground">

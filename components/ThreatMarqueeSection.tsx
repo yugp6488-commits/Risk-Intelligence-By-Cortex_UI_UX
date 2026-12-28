@@ -99,11 +99,27 @@ export function ThreatMarqueeSection() {
     damping: 26,
     mass: 0.4,
   });
-  const rowsRotateX = useTransform(smoothScroll, [0, 0.5, 1], [15, 0, -10]);
-  const rowsScale = useTransform(smoothScroll, [0, 0.5, 1], [0.94, 1.03, 0.96]);
-  const rowsSkewX = useTransform(smoothScroll, [0, 0.5, 1], [-2, 0, 2]);
-  const shieldY = useTransform(smoothScroll, [0, 0.5, 1], [28, 0, -24]);
-  const shieldScale = useTransform(smoothScroll, [0, 0.45, 1], [0.94, 1, 0.97]);
+  const rowsRotateX = useTransform(smoothScroll, [0, 0.5, 1], [12, 0, -8]);
+  const rowsScale = useTransform(smoothScroll, [0, 0.5, 1], [0.95, 1.02, 0.96]);
+  const shieldY = useTransform(smoothScroll, [0, 0.5, 1], [24, 0, -20]);
+  const shieldScale = useTransform(smoothScroll, [0, 0.45, 1], [0.95, 1, 0.98]);
+
+  // Pause GSAP marquee tweens when scrolled off-screen to keep idle CPU at 0%
+  React.useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        tweensRef.current.forEach((tween) => {
+          if (entry?.isIntersecting) tween.resume();
+          else tween.pause();
+        });
+      },
+      { rootMargin: "120px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   React.useEffect(() => {
     const section = sectionRef.current;
@@ -179,15 +195,15 @@ export function ThreatMarqueeSection() {
         className="pointer-events-none absolute inset-0 bg-line-grid-subtle opacity-45"
       />
 
-      {/* Breathing crimson danger vignette pulsing behind the centered filter shield */}
+      {/* Breathing crimson danger vignette (pure radial gradient — zero GPU blur cost) */}
       <motion.div
         aria-hidden="true"
-        animate={{ opacity: [0.32, 0.62, 0.32], scale: [0.94, 1.08, 0.94] }}
+        animate={{ opacity: [0.45, 0.8, 0.45], scale: [0.94, 1.06, 0.94] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute left-1/2 top-1/2 size-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:size-[680px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full md:size-[740px] will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in oklch, var(--destructive) 28%, transparent) 0%, transparent 68%)",
+            "radial-gradient(circle, color-mix(in oklch, var(--destructive) 22%, transparent) 0%, color-mix(in oklch, var(--destructive) 8%, transparent) 42%, transparent 72%)",
         }}
       />
 
@@ -212,7 +228,6 @@ export function ThreatMarqueeSection() {
           style={{
             rotateX: rowsRotateX,
             scale: rowsScale,
-            skewX: rowsSkewX,
           }}
           className="relative w-full border-t border-border/60 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] will-change-transform"
         >
@@ -278,7 +293,7 @@ export function ThreatMarqueeSection() {
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4">
           <motion.div
             style={{ y: shieldY, scale: shieldScale }}
-            className="pointer-events-auto w-full max-w-xl rounded-xl border border-brand-border/60 bg-card/90 p-6 text-center backdrop-blur-xl ring-1 ring-brand/25 shadow-[0_28px_70px_-18px_color-mix(in_oklch,var(--background)_95%,transparent),0_0_40px_-14px_color-mix(in_oklch,var(--brand)_35%,transparent)] md:p-8 will-change-transform"
+            className="pointer-events-auto w-full max-w-xl rounded-xl border border-brand-border/60 bg-card/95 p-6 text-center ring-1 ring-brand/25 shadow-[0_28px_70px_-18px_color-mix(in_oklch,var(--background)_95%,transparent),0_0_40px_-14px_color-mix(in_oklch,var(--brand)_35%,transparent)] md:p-8 will-change-transform"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3 py-1 font-mono text-xs text-brand">
               <span className="relative flex size-1.5">

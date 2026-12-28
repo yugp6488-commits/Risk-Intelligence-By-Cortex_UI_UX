@@ -245,7 +245,7 @@ export default function HomePage() {
 
                 <motion.div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-[-20%] left-0 z-20 w-24 -rotate-[26deg] bg-gradient-to-r from-transparent via-brand/25 to-transparent blur-md"
+                  className="pointer-events-none absolute inset-y-[-20%] left-0 z-20 w-24 -rotate-[26deg] bg-gradient-to-r from-transparent via-brand/18 to-transparent will-change-transform"
                   initial={{ x: "-180px" }}
                   animate={{ x: ["-180px", "820px"] }}
                   transition={{

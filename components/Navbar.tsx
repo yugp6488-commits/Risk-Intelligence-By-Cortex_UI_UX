@@ -29,7 +29,7 @@ export function Navbar({ revealed = true }: NavbarProps) {
       initial={{ y: -18, opacity: 0 }}
       animate={revealed ? { y: 0, opacity: 1 } : { y: -18, opacity: 0 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-40 h-20 border-b border-border/80 bg-background/80 px-6 backdrop-blur-md md:px-10"
+      className="fixed inset-x-0 top-0 z-40 h-20 border-b border-border/80 bg-background/92 px-6 backdrop-blur-sm md:px-10"
     >
       <div className="relative flex h-full w-full items-center justify-between gap-4">
         {/* Left edge: Prioris by Cortex */}
@@ -51,7 +51,7 @@ export function Navbar({ revealed = true }: NavbarProps) {
         {/* Center: Separate clean navigation options with crisp underline indicator */}
         <nav
           aria-label="Primary navigation"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 rounded-full border border-border bg-card/90 px-6 py-2 backdrop-blur-md shadow-token xl:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 rounded-full border border-border bg-card/95 px-6 py-2 shadow-token xl:flex"
         >
           {NAV_LINKS.map((item) => {
             const isActive = active === item.label;
@@ -97,7 +97,7 @@ export function Navbar({ revealed = true }: NavbarProps) {
           >
             <Link
               href="#cortex-bot"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/95 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground backdrop-blur-md transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
             >
               <span className="size-1.5 rounded-full bg-brand" />
               <Bot className="size-3 text-foreground" aria-hidden="true" />

@@ -100,18 +100,18 @@ export function PriorisHeroLogo({
         className,
       )}
     >
-      {/* Breathing luminous aura behind the emblem when glow is enabled */}
+      {/* Breathing luminous aura behind the emblem (pure radial gradient — zero GPU blur cost) */}
       {glow && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[44%] size-60 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:size-72"
+          className="pointer-events-none absolute left-1/2 top-[44%] size-72 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-80 will-change-transform"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklch, var(--brand) 55%, transparent) 0%, color-mix(in oklch, var(--brand) 16%, transparent) 55%, transparent 100%)",
+              "radial-gradient(circle, color-mix(in oklch, var(--brand) 38%, transparent) 0%, color-mix(in oklch, var(--brand) 12%, transparent) 45%, transparent 72%)",
           }}
           animate={{
-            opacity: [0.42, 0.85, 0.42],
-            scale: [0.92, 1.12, 0.92],
+            opacity: [0.55, 1, 0.55],
+            scale: [0.94, 1.08, 0.94],
           }}
           transition={{
             duration: 3.4,
@@ -134,23 +134,6 @@ export function PriorisHeroLogo({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        {glow && (
-          <defs>
-            <filter
-              id="prioris-brand-glow"
-              x="-50%"
-              y="-50%"
-              width="200%"
-              height="200%"
-            >
-              <feGaussianBlur stdDeviation="5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-        )}
         {/* Outer P-node trimmed segments */}
         <g stroke="var(--foreground)" strokeWidth={9.5} strokeLinecap="butt">
           {TRIMMED_SEGMENTS.map((seg, i) => (
@@ -222,7 +205,6 @@ export function PriorisHeroLogo({
           <motion.polygon
             points="120,104 186,70 186,87 120,121"
             className="fill-brand"
-            filter={glow ? "url(#prioris-brand-glow)" : undefined}
             initial={{ opacity: 0, x: -8 }}
             animate={
               glow
@@ -279,9 +261,6 @@ export function PriorisHeroLogo({
                   cx={node.x}
                   cy={node.y}
                   r={NODE_RADIUS}
-                  filter={
-                    glow && isLight ? "url(#prioris-brand-glow)" : undefined
-                  }
                   style={{
                     fill: isLight ? "var(--brand)" : darkOlive,
                   }}

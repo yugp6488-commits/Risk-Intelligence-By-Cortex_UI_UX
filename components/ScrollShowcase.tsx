@@ -171,18 +171,18 @@ export function ScrollShowcase() {
           style={{ backgroundColor: headerBg }}
           className="sticky top-20 flex h-[calc(100vh-5rem)] w-full flex-col items-center justify-start overflow-hidden px-6 pt-16 text-center sm:pt-20 md:px-10 md:pt-24"
         >
-          {/* Background depth plane: drifting radial brand aura */}
+          {/* Background depth plane: drifting radial brand aura (zero GPU blur cost) */}
           <motion.div
             aria-hidden="true"
             style={{ y: headerOrbY, scale: headerOrbScale }}
-            className="pointer-events-none absolute top-1/3 size-[460px] -translate-y-1/2 rounded-full blur-3xl will-change-transform md:size-[620px]"
+            className="pointer-events-none absolute top-1/3 size-[520px] -translate-y-1/2 rounded-full will-change-transform md:size-[700px]"
             initial={false}
           >
             <div
               className="size-full rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, color-mix(in oklch, var(--brand) 28%, transparent) 0%, transparent 70%)",
+                  "radial-gradient(circle, color-mix(in oklch, var(--brand) 22%, transparent) 0%, color-mix(in oklch, var(--brand) 6%, transparent) 45%, transparent 72%)",
               }}
             />
           </motion.div>
@@ -322,13 +322,13 @@ export function ScrollShowcase() {
               <motion.div
                 aria-hidden="true"
                 style={{ scale: stageOrbScale }}
-                className="pointer-events-none absolute size-60 rounded-full blur-3xl sm:size-72 will-change-transform"
+                className="pointer-events-none absolute size-64 rounded-full sm:size-80 will-change-transform"
               >
                 <div
                   className="size-full rounded-full"
                   style={{
                     background:
-                      "radial-gradient(circle, color-mix(in oklch, var(--brand) 38%, transparent) 0%, transparent 72%)",
+                      "radial-gradient(circle, color-mix(in oklch, var(--brand) 26%, transparent) 0%, color-mix(in oklch, var(--brand) 8%, transparent) 48%, transparent 72%)",
                   }}
                 />
               </motion.div>
@@ -429,7 +429,7 @@ export function ScrollShowcase() {
           </div>
 
           {/* Bottom Architectural Layer Strip */}
-          <div className="grid grid-cols-2 border-t border-border bg-background/60 backdrop-blur-xs sm:grid-cols-4">
+          <div className="grid grid-cols-2 border-t border-border bg-background/90 sm:grid-cols-4">
             {STAGES.map((stage) => (
               <div
                 key={stage.id}
