@@ -51,7 +51,7 @@ export function Navbar({ revealed = true }: NavbarProps) {
         {/* Center: Separate clean navigation options with crisp underline indicator */}
         <nav
           aria-label="Primary navigation"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 rounded-full border border-border bg-card/90 px-5 py-2 backdrop-blur-md shadow-token lg:flex xl:gap-6 xl:px-6"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 rounded-full border border-border bg-card/90 px-6 py-2 backdrop-blur-md shadow-token xl:flex"
         >
           {NAV_LINKS.map((item) => {
             const isActive = active === item.label;
@@ -80,39 +80,36 @@ export function Navbar({ revealed = true }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right edge: Log in (with Cortex Bot guide option tucked directly underneath) & Launch Prioris */}
+        {/* Right edge: Cortex Bot, Log in & Launch Prioris */}
         <div className="flex shrink-0 items-center gap-4 sm:gap-5">
-          <div className="relative flex flex-col items-end">
+          <motion.div
+            initial={{ opacity: 0, x: -6, scale: 0.96 }}
+            animate={
+              revealed
+                ? { opacity: 1, x: 0, scale: 1 }
+                : { opacity: 0, x: -6, scale: 0.96 }
+            }
+            transition={{
+              duration: 0.45,
+              delay: 0.22,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
             <Link
-              href="#login"
-              className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              href="#cortex-bot"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/95 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground backdrop-blur-md transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
             >
-              Log in
+              <span className="size-1.5 rounded-full bg-brand" />
+              <Bot className="size-3 text-foreground" aria-hidden="true" />
+              <span>Cortex Bot</span>
             </Link>
-            <motion.div
-              initial={{ opacity: 0, y: -6, scale: 0.94 }}
-              animate={
-                revealed
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: -6, scale: 0.94 }
-              }
-              transition={{
-                duration: 0.5,
-                delay: 0.28,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="absolute right-0 top-full mt-3"
-            >
-              <Link
-                href="#cortex-bot"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/95 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-foreground backdrop-blur-md transition-colors hover:border-brand hover:bg-brand-subtle shadow-token"
-              >
-                <span className="size-1.5 rounded-full bg-brand" />
-                <Bot className="size-3 text-foreground" aria-hidden="true" />
-                <span>Cortex Bot</span>
-              </Link>
-            </motion.div>
-          </div>
+          </motion.div>
+          <Link
+            href="#login"
+            className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Log in
+          </Link>
           <Link
             href="#launch"
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90"
