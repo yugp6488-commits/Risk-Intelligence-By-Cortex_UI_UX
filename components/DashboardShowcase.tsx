@@ -125,7 +125,7 @@ export function DashboardShowcase() {
     }
   });
 
-  // Subtle background shade shift for this distinct showcase band
+
   const progressBarScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const handleSelect = (idx: number) => {
