@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import gsap from "gsap";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -88,6 +89,22 @@ export function ThreatMarqueeSection() {
   const trackRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const tweensRef = React.useRef<gsap.core.Tween[]>([]);
 
+  // Distinct cyber-radar 3D perspective tilt + opposing shield parallax for the Live Attack Surface band
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 26,
+    mass: 0.4,
+  });
+  const rowsRotateX = useTransform(smoothScroll, [0, 0.5, 1], [15, 0, -10]);
+  const rowsScale = useTransform(smoothScroll, [0, 0.5, 1], [0.94, 1.03, 0.96]);
+  const rowsSkewX = useTransform(smoothScroll, [0, 0.5, 1], [-2, 0, 2]);
+  const shieldY = useTransform(smoothScroll, [0, 0.5, 1], [28, 0, -24]);
+  const shieldScale = useTransform(smoothScroll, [0, 0.45, 1], [0.94, 1, 0.97]);
+
   React.useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -162,6 +179,18 @@ export function ThreatMarqueeSection() {
         className="pointer-events-none absolute inset-0 bg-line-grid-subtle opacity-45"
       />
 
+      {/* Breathing crimson danger vignette pulsing behind the centered filter shield */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.32, 0.62, 0.32], scale: [0.94, 1.08, 0.94] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-1/2 top-1/2 size-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:size-[680px]"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in oklch, var(--destructive) 28%, transparent) 0%, transparent 68%)",
+        }}
+      />
+
       {/* Top Micro-Header */}
       <div className="relative z-10 mb-12 flex items-center justify-center gap-2.5 px-4 text-center md:mb-14">
         <span className="relative flex size-2 shrink-0">
@@ -173,10 +202,39 @@ export function ThreatMarqueeSection() {
         </span>
       </div>
 
-      {/* Marquee Stage + Centered Prioris Filter Overlay */}
-      <div className="relative w-full">
-        {/* 4 Counter-Scrolling Red Threat Rows */}
-        <div className="relative w-full border-t border-border/60 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      {/* Marquee Stage (3D tilted perspective + sweeping radar beam) + Centered Prioris Filter Shield */}
+      <div
+        className="relative w-full"
+        style={{ perspective: "1100px" }}
+      >
+        {/* 4 Counter-Scrolling Red Threat Rows tilted smoothly in 3D space on scroll */}
+        <motion.div
+          style={{
+            rotateX: rowsRotateX,
+            scale: rowsScale,
+            skewX: rowsSkewX,
+          }}
+          className="relative w-full border-t border-border/60 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] will-change-transform"
+        >
+          {/* Sweeping crimson vertical radar scan beam gliding left -> right across the threat rows */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ x: "-10%" }}
+            animate={{ x: ["-10%", "110%"] }}
+            transition={{
+              duration: 5.5,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-28"
+            style={{
+              background:
+                "linear-gradient(to right, transparent 0%, color-mix(in oklch, var(--destructive) 24%, transparent) 52%, transparent 100%)",
+            }}
+          >
+            <div className="mx-auto h-full w-px bg-destructive/75 shadow-[0_0_18px_color-mix(in_oklch,var(--destructive)_80%,transparent)]" />
+          </motion.div>
+
           {THREAT_ROWS.map((row, rowIndex) => (
             <div
               key={row.id}
@@ -214,11 +272,14 @@ export function ThreatMarqueeSection() {
               </div>
             </div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Centered Prioris Filter Overlay */}
+        {/* Centered Prioris Filter Shield floating above the 3D tilted threat storm */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4">
-          <div className="pointer-events-auto w-full max-w-xl rounded-xl border border-border bg-card/90 p-6 text-center backdrop-blur-xl ring-1 ring-brand/20 shadow-token md:p-8">
+          <motion.div
+            style={{ y: shieldY, scale: shieldScale }}
+            className="pointer-events-auto w-full max-w-xl rounded-xl border border-brand-border/60 bg-card/90 p-6 text-center backdrop-blur-xl ring-1 ring-brand/25 shadow-[0_28px_70px_-18px_color-mix(in_oklch,var(--background)_95%,transparent),0_0_40px_-14px_color-mix(in_oklch,var(--brand)_35%,transparent)] md:p-8 will-change-transform"
+          >
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3 py-1 font-mono text-xs text-brand">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
@@ -268,7 +329,7 @@ export function ThreatMarqueeSection() {
                 </span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -78,14 +78,20 @@ export function ScrollShowcase() {
     damping: 26,
     mass: 0.35,
   });
-  const headerScale = useTransform(smoothHeader, [0, 0.55, 1], [1, 1.03, 0.96]);
-  const headerY = useTransform(smoothHeader, [0, 0.72, 1], [0, 0, -28]);
-  const headerOpacity = useTransform(smoothHeader, [0, 0.78, 1], [1, 1, 0.2]);
+  const headerScale = useTransform(smoothHeader, [0, 0.52, 1], [0.95, 1.07, 0.9]);
+  const headerY = useTransform(smoothHeader, [0, 0.55, 1], [26, 0, -58]);
+  const headerOpacity = useTransform(smoothHeader, [0, 0.72, 1], [1, 1, 0.14]);
+  const eyebrowY = useTransform(smoothHeader, [0, 0.55, 1], [40, 0, -84]);
+  const subcopyY = useTransform(smoothHeader, [0, 0.55, 1], [18, 0, -34]);
+  const headerGridScale = useTransform(smoothHeader, [0, 1], [1, 1.2]);
+  const headerGridY = useTransform(smoothHeader, [0, 1], [0, -64]);
+  const headerOrbY = useTransform(smoothHeader, [0, 1], [-36, 72]);
+  const headerOrbScale = useTransform(smoothHeader, [0, 0.5, 1], [0.88, 1.18, 1.02]);
   const headerLineX = useTransform(smoothHeader, [0, 1], [0, 1]);
   const headerBg = useTransform(
     smoothHeader,
-    [0, 1],
-    ["oklch(0.99 0 0)", "oklch(0.965 0.004 148)"],
+    [0, 0.6, 1],
+    ["oklch(0.99 0 0)", "oklch(0.965 0.006 148)", "oklch(0.945 0.01 148)"],
   );
 
   const { scrollYProgress } = useScroll({
@@ -100,17 +106,20 @@ export function ScrollShowcase() {
     mass: 0.35,
   });
 
-  // Subtle, noticeable tonal background shade shift across the scroll (stays light & refined)
+  // Deeper, refined tonal background shade shift across the scroll (stays light & crisp)
   const bgColor = useTransform(
     smoothProgress,
     [0, 0.33, 0.68, 1],
     [
-      "oklch(0.99 0 0)",
-      "oklch(0.962 0.005 148)",
-      "oklch(0.935 0.009 148)",
-      "oklch(0.918 0.012 148)",
+      "oklch(0.985 0.002 148)",
+      "oklch(0.952 0.008 148)",
+      "oklch(0.922 0.013 148)",
+      "oklch(0.898 0.018 148)",
     ],
   );
+  const stageGridScale = useTransform(smoothProgress, [0, 1], [1, 1.16]);
+  const stageGridY = useTransform(smoothProgress, [0, 1], [16, -28]);
+  const stageOrbScale = useTransform(smoothProgress, [0, 0.5, 1], [0.9, 1.22, 1.08]);
 
   // Side columns cycle through Stages 1 -> 2 -> 3, then HOLD steady on Stage 3 during Stage 4
   const stage1Opacity = useTransform(smoothProgress, [0, 0.19, 0.28], [1, 1, 0]);
@@ -162,11 +171,44 @@ export function ScrollShowcase() {
           style={{ backgroundColor: headerBg }}
           className="sticky top-20 flex h-[calc(100vh-5rem)] w-full flex-col items-center justify-start overflow-hidden px-6 pt-16 text-center sm:pt-20 md:px-10 md:pt-24"
         >
-          {/* Faint architectural grid behind the pinned headline */}
-          <div
+          {/* Background depth plane: drifting radial brand aura */}
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-line-grid-subtle [mask-image:radial-gradient(ellipse_62%_64%_at_50%_40%,black_28%,transparent_100%)]"
+            style={{ y: headerOrbY, scale: headerOrbScale }}
+            className="pointer-events-none absolute top-1/3 size-[460px] -translate-y-1/2 rounded-full blur-3xl will-change-transform md:size-[620px]"
+            initial={false}
+          >
+            <div
+              className="size-full rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, color-mix(in oklch, var(--brand) 28%, transparent) 0%, transparent 70%)",
+              }}
+            />
+          </motion.div>
+
+          {/* Mid depth plane: zooming architectural blueprint grid */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scale: headerGridScale, y: headerGridY }}
+            className="pointer-events-none absolute inset-0 bg-line-grid opacity-80 [mask-image:radial-gradient(ellipse_66%_68%_at_50%_42%,black_30%,transparent_100%)] will-change-transform"
           />
+
+          {/* Floating depth crosshairs */}
+          <motion.span
+            aria-hidden="true"
+            style={{ y: eyebrowY }}
+            className="pointer-events-none absolute left-8 top-12 font-mono text-xs text-muted-foreground/50 md:left-16"
+          >
+            +
+          </motion.span>
+          <motion.span
+            aria-hidden="true"
+            style={{ y: subcopyY }}
+            className="pointer-events-none absolute right-8 top-24 font-mono text-xs text-muted-foreground/50 md:right-16"
+          >
+            +
+          </motion.span>
 
           <motion.div
             style={{
@@ -174,23 +216,29 @@ export function ScrollShowcase() {
               y: headerY,
               opacity: headerOpacity,
             }}
-            className="relative z-10 mx-auto max-w-4xl"
+            className="relative z-10 mx-auto max-w-4xl will-change-transform"
           >
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
+            <motion.p
+              style={{ y: eyebrowY }}
+              className="font-mono text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground will-change-transform"
+            >
               01 // Exposure Architecture
-            </p>
+            </motion.p>
             <h2 className="mt-5 font-serif text-4xl font-bold leading-[1.18] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
               Exposure management
               <br />
               for the{" "}
-              <span className="mt-1 inline-block rounded-sm bg-brand px-3.5 py-0.5 leading-[1.08] text-brand-foreground">
+              <span className="mt-1 inline-block rounded-sm bg-brand px-3.5 py-0.5 leading-[1.08] text-brand-foreground shadow-[0_14px_38px_-10px_color-mix(in_oklch,var(--brand)_60%,transparent)]">
                 AI era
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            <motion.p
+              style={{ y: subcopyY }}
+              className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base will-change-transform"
+            >
               Scroll through the three layers below to watch Prioris assemble
               from the inner priority signal into full attack-surface lock-on.
-            </p>
+            </motion.p>
           </motion.div>
 
           {/* Subtle bottom scroll cue & progress hairline */}
@@ -250,10 +298,11 @@ export function ScrollShowcase() {
 
             {/* Center Layer: Mid-lower blueprint grid cell (Logo builds -> exits -> "Cortex Engine is live" appears) */}
             <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-border px-6 py-10 lg:border-b-0 lg:border-r lg:pt-20 lg:pb-10">
-              {/* Persistent noticeable grid exclusively inside the center layer */}
-              <div
+              {/* Persistent noticeable grid exclusively inside the center layer with parallax zoom */}
+              <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-line-grid [mask-image:radial-gradient(ellipse_82%_82%_at_50%_50%,black_44%,transparent_100%)]"
+                style={{ scale: stageGridScale, y: stageGridY }}
+                className="pointer-events-none absolute inset-0 bg-line-grid [mask-image:radial-gradient(ellipse_82%_82%_at_50%_50%,black_44%,transparent_100%)] will-change-transform"
               />
 
               {/* Subtle layer registration ticks */}
@@ -270,7 +319,19 @@ export function ScrollShowcase() {
                 SCROLL ↓
               </span>
 
-              <div className="pointer-events-none absolute size-56 rounded-full bg-brand-subtle blur-3xl sm:size-64" />
+              <motion.div
+                aria-hidden="true"
+                style={{ scale: stageOrbScale }}
+                className="pointer-events-none absolute size-60 rounded-full blur-3xl sm:size-72 will-change-transform"
+              >
+                <div
+                  className="size-full rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(circle, color-mix(in oklch, var(--brand) 38%, transparent) 0%, transparent 72%)",
+                  }}
+                />
+              </motion.div>
 
               {/* Assembling Prioris Emblem (fades out cleanly before beat 4) */}
               <motion.div

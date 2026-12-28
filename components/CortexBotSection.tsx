@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUp, Bot, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -50,6 +50,7 @@ const GUIDE_ITEMS: readonly GuideItem[] = [
 ];
 
 export function CortexBotSection() {
+  const sectionRef = React.useRef<HTMLElement>(null);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [typedPlaceholder, setTypedPlaceholder] = React.useState("");
   const [isDeleting, setIsDeleting] = React.useState(false);
@@ -58,6 +59,26 @@ export function CortexBotSection() {
     prompt: string;
     answer: string;
   } | null>(null);
+
+  // Matching Layer-1 multi-plane scroll depth parallax
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+  const gridScale = useTransform(smoothScroll, [0, 1], [0.96, 1.16]);
+  const gridY = useTransform(smoothScroll, [0, 1], [38, -46]);
+  const orbY = useTransform(smoothScroll, [0, 1], [-48, 64]);
+  const orbScale = useTransform(smoothScroll, [0, 0.5, 1], [0.85, 1.2, 0.96]);
+  const headingY = useTransform(smoothScroll, [0, 0.5, 1], [34, 0, -28]);
+  const headingScale = useTransform(smoothScroll, [0, 0.45, 1], [0.95, 1.02, 0.98]);
+  const consoleY = useTransform(smoothScroll, [0, 0.5, 1], [54, 0, -24]);
+  const consoleScale = useTransform(smoothScroll, [0, 0.42, 1], [0.95, 1, 0.985]);
+  const chipsY = useTransform(smoothScroll, [0, 0.55, 1], [32, 0, -14]);
 
   const activeItem = GUIDE_ITEMS[selectedIndex]!;
 
@@ -129,17 +150,53 @@ export function CortexBotSection() {
   return (
     <section
       id="cortex-bot"
-      className="relative w-full border-b border-border bg-background px-6 py-24 md:px-10 md:py-32"
+      ref={sectionRef}
+      className="relative w-full overflow-hidden border-b border-border bg-background px-6 py-24 md:px-10 md:py-32"
     >
-      {/* Subtle architectural dot backdrop */}
-      <div
+      {/* Background depth plane: drifting radial brand aura */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,black_30%,transparent_100%)]"
+        style={{ y: orbY, scale: orbScale }}
+        className="pointer-events-none absolute left-1/2 top-1/2 size-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl will-change-transform md:size-[620px]"
+      >
+        <div
+          className="size-full rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, color-mix(in oklch, var(--brand) 26%, transparent) 0%, transparent 70%)",
+          }}
+        />
+      </motion.div>
+
+      {/* Mid depth plane: zooming architectural grid + subtle dots */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scale: gridScale, y: gridY }}
+        className="pointer-events-none absolute inset-0 bg-line-grid-subtle opacity-90 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,black_32%,transparent_100%)] will-change-transform"
       />
 
+      {/* Floating depth crosshairs */}
+      <motion.span
+        aria-hidden="true"
+        style={{ y: headingY }}
+        className="pointer-events-none absolute left-8 top-16 font-mono text-xs text-muted-foreground/50 md:left-16"
+      >
+        +
+      </motion.span>
+      <motion.span
+        aria-hidden="true"
+        style={{ y: consoleY }}
+        className="pointer-events-none absolute bottom-16 right-8 font-mono text-xs text-muted-foreground/50 md:right-16"
+      >
+        +
+      </motion.span>
+
       <div className="relative z-10 mx-auto max-w-4xl">
-        {/* Layer Eyebrow + Headline */}
-        <div className="text-center">
+        {/* Layer Eyebrow + Headline with depth lift */}
+        <motion.div
+          style={{ y: headingY, scale: headingScale }}
+          className="text-center will-change-transform"
+        >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-foreground">
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
@@ -148,9 +205,9 @@ export function CortexBotSection() {
             03 // Cortex Bot Guide
           </div>
 
-          <h2 className="mt-6 font-serif text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl">
+          <h2 className="mt-6 font-serif text-3xl font-bold leading-[1.15] tracking-tight text-foreground sm:text-5xl">
             Ask why{" "}
-            <span className="inline-block rounded-sm bg-brand px-3 py-0.5 text-brand-foreground">
+            <span className="inline-block rounded-sm bg-brand px-3 py-0.5 text-brand-foreground shadow-[0_14px_38px_-10px_color-mix(in_oklch,var(--brand)_60%,transparent)]">
               prioritization
             </span>{" "}
             is required.
@@ -161,10 +218,13 @@ export function CortexBotSection() {
             reduction, and remediation order—right before you unlock the full
             dashboard.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Interactive Prompt Console */}
-        <div className="mt-12 overflow-hidden rounded-xl border border-border bg-card shadow-token">
+        {/* Interactive Prompt Console with elevated parallax depth */}
+        <motion.div
+          style={{ y: consoleY, scale: consoleScale }}
+          className="mt-12 overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_60px_-20px_color-mix(in_oklch,var(--foreground)_14%,transparent)] will-change-transform"
+        >
           {/* Console top bar */}
           <div className="flex items-center justify-between border-b border-border bg-muted/50 px-5 py-3">
             <div className="flex items-center gap-2.5">
@@ -250,10 +310,13 @@ export function CortexBotSection() {
               <ArrowUp className="size-4" aria-hidden="true" />
             </button>
           </form>
-        </div>
+        </motion.div>
 
-        {/* Suggested Guide Prompt Chips */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        {/* Suggested Guide Prompt Chips with subtle parallax offset */}
+        <motion.div
+          style={{ y: chipsY }}
+          className="mt-5 flex flex-wrap items-center justify-center gap-2.5 will-change-transform"
+        >
           {GUIDE_ITEMS.map((item, idx) => {
             const isSelected = !customReply && idx === selectedIndex;
             return (
@@ -272,7 +335,7 @@ export function CortexBotSection() {
               </button>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
