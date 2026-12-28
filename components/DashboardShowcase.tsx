@@ -113,7 +113,7 @@ export function DashboardShowcase() {
     offset: ["start start", "end end"],
   });
 
-  // Sync accordion & dashboard preview as the user scrolls through the pinned layer
+
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (manualOverrideRef.current) return;
     if (latest < 0.34) {
