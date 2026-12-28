@@ -289,7 +289,7 @@ const CSS =
   ":where(.tsf) :focus-visible{outline:1px solid var(--tsf-accent);outline-offset:3px}" +
   ".tsf-grid{--rail:clamp(16px,2.5cqw,36px);--nav:clamp(116px,12.5cqw,180px);--line:color-mix(in srgb,var(--tsf-ink) 11%,transparent);--oline:color-mix(in srgb,var(--tsf-aink) 16%,transparent);--pad:clamp(12px,2.25cqw,30px);position:relative;display:grid;" +
   "grid-template-columns:var(--rail) var(--nav) var(--rail) minmax(0,1fr) var(--rail) minmax(0,1fr) var(--rail);" +
-  "grid-template-rows:clamp(32px,5cqw,72px) auto var(--rail) auto clamp(14px,1.7cqw,24px) auto}" +
+  "grid-template-rows:clamp(32px,4.5cqw,64px) auto clamp(14px,1.7cqw,24px) auto}" +
   ".tsf-vl{grid-row:1/-1;justify-self:start;width:0;border-left:1px solid var(--line);pointer-events:none}" +
   ".tsf-hl{grid-column:1/-1;align-self:start;height:0;border-top:1px solid var(--line);pointer-events:none}" +
   ".tsf-nav{grid-column:2;grid-row:2;position:relative}" +
@@ -1074,7 +1074,7 @@ export function TicketStubFooter({
         {[2, 3, 4, 5, 6, 7].map((c) => (
           <span key={"v" + c} className="tsf-vl" style={{ gridColumn: c }} aria-hidden="true" />
         ))}
-        {[2, 3, 4, 5, 6].map((r) => (
+        {[2, 3, 4].map((r) => (
           <span key={"h" + r} className="tsf-hl" style={{ gridRow: r }} aria-hidden="true" />
         ))}
 
@@ -1165,56 +1165,7 @@ export function TicketStubFooter({
           </div>
         </div>
 
-        <div className="tsf-ticket">
-          <button
-            type="button"
-            className="tsf-stub"
-            style={{ clipPath: stubClip }}
-            onClick={dispatch}
-            aria-label={"Punch the stub: log one prioritized exposure (" + formatCount(total) + " total)"}
-          >
-            <Mark style={{ transform: "rotate(" + punch * 90 + "deg)" }} />
-            <span className="tsf-stub-tip" aria-hidden="true">
-              Punch
-            </span>
-          </button>
-          <div className="tsf-main" style={{ clipPath: mainClip }}>
-            <div className="tsf-stats">
-              <button type="button" className="tsf-status" aria-pressed={active} onClick={toggle}>
-                <span className="tsf-stat-v">
-                  {active ? statusLabels[0] : statusLabels[1]}
-                  <span className="tsf-pulse" aria-hidden="true" />
-                </span>
-                <span className="tsf-stat-c">
-                  {statusCaption} <span className="tsf-status-hint">{active ? "\u00b7 pause" : "\u00b7 resume"}</span>
-                </span>
-              </button>
-              <div className="tsf-stat">
-                <span className="tsf-stat-v">
-                  <span key={punch} className={punch ? "tsf-bump" : undefined}>
-                    <Odometer value={total} />
-                  </span>
-                  <span className="sr-only">{formatCount(total)}</span>
-                </span>
-                <span className="tsf-stat-c">{countLabel}</span>
-              </div>
-            </div>
-            <span className="tsf-gutcell" aria-hidden="true" />
-            <Blurb text={blurbText} reduced={reduced} visible={visible} />
-            <p className="sr-only">{word}</p>
-            <Wordmark
-              word={word}
-              fontSerif={fontSerif}
-              weight={serifWeight}
-              color={accentInk}
-              halftone={halftone}
-              reduced={reduced}
-              visible={visible}
-            />
-          </div>
-        </div>
-
-        <footer className="tsf-foot">
+        <footer className="tsf-foot" style={{ gridRow: 4 }}>
           <span className="tsf-copy">
             &copy; {company ?? brand}, {year}
           </span>
@@ -1237,6 +1188,45 @@ export function TicketStubFooter({
             <Mark />
           </button>
         </footer>
+      </div>
+
+      {/* Half-cropped giant dot-dot halftone wordmark along the bottom edge */}
+      <div
+        className="group relative w-full select-none overflow-hidden border-t px-2 pt-8 md:px-6 md:pt-12"
+        style={{
+          borderColor: "color-mix(in srgb, var(--tsf-ink) 11%, transparent)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="mx-auto flex w-full items-start justify-center overflow-hidden"
+          style={{
+            marginBottom: "-0.26em",
+            fontSize: "clamp(90px, 27cqw, 380px)",
+            lineHeight: 0.84,
+          }}
+        >
+          <span
+            className="block w-full text-center font-sans font-bold tracking-[-0.02em] transition-opacity duration-500 group-hover:opacity-100"
+            style={{
+              opacity: 0.88,
+              backgroundImage:
+                "radial-gradient(circle, var(--tsf-ink) 1.55px, transparent 1.95px), radial-gradient(circle, color-mix(in srgb, var(--tsf-accent) 62%, var(--tsf-ink)) 1.55px, transparent 1.95px)",
+              backgroundSize: "7px 7px",
+              backgroundPosition: "0 0, 3.5px 3.5px",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, #000 0%, #000 38%, rgba(0,0,0,0.45) 72%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to bottom, #000 0%, #000 38%, rgba(0,0,0,0.45) 72%, transparent 100%)",
+            }}
+          >
+            {word}
+          </span>
+        </div>
+        <span className="sr-only">{word}</span>
       </div>
     </section>
   )
