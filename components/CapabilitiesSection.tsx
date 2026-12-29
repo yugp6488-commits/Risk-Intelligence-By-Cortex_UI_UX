@@ -1,7 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import {
   Database,
   FileCheck2,
@@ -118,119 +125,230 @@ const CAPABILITIES: readonly CapabilityItem[] = [
 ];
 
 export function CapabilitiesSection() {
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const manualOverrideRef = React.useRef(false);
   const [category, setCategory] = React.useState<CapabilityCategory>("all");
+  const [activeIndex, setActiveIndex] = React.useState(0);
 
-  const visible =
-    category === "all"
-      ? CAPABILITIES
-      : CAPABILITIES.filter((item) => item.category === category);
+  // Extended pinned scroll walkthrough cycling smoothly across all 8 capabilities
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const progressScaleX = useTransform(smoothScroll, [0, 1], [0, 1]);
+  const gridScale = useTransform(smoothScroll, [0, 1], [1, 1.1]);
+  const gridY = useTransform(smoothScroll, [0, 1], [14, -22]);
+  const bgShade = useTransform(
+    smoothScroll,
+    [0, 0.5, 1],
+    ["oklch(0.99 0 0)", "oklch(0.975 0.004 148)", "oklch(0.96 0.007 148)"],
+  );
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (manualOverrideRef.current || category !== "all") return;
+    const idx = Math.min(
+      CAPABILITIES.length - 1,
+      Math.max(0, Math.floor(latest * CAPABILITIES.length)),
+    );
+    if (idx !== activeIndex) {
+      setActiveIndex(idx);
+    }
+  });
+
+  const handleSelectCard = (idx: number) => {
+    manualOverrideRef.current = true;
+    setActiveIndex(idx);
+    window.setTimeout(() => {
+      manualOverrideRef.current = false;
+    }, 1400);
+  };
+
+  const handleSelectCategory = (cat: CapabilityCategory) => {
+    manualOverrideRef.current = true;
+    setCategory(cat);
+    const firstMatch =
+      cat === "all" ? 0 : CAPABILITIES.findIndex((c) => c.category === cat);
+    if (firstMatch >= 0) setActiveIndex(firstMatch);
+    window.setTimeout(() => {
+      manualOverrideRef.current = false;
+    }, 1400);
+  };
+
+  const activeItem = CAPABILITIES[activeIndex]!;
 
   return (
     <section
       id="capabilities"
-      className="relative w-full overflow-x-clip border-b border-border bg-background py-20 text-foreground md:py-24"
+      ref={sectionRef}
+      className="relative h-[360vh] w-full border-b border-border bg-background text-foreground"
     >
-      {/* Subtle localized architectural grid wash at top edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-line-grid-subtle opacity-65 [mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]"
-      />
+      {/* Sticky full-viewport architectural showcase */}
+      <motion.div
+        style={{ backgroundColor: bgShade }}
+        className="sticky top-20 flex min-h-[calc(100vh-5rem)] w-full flex-col justify-center overflow-hidden"
+      >
+        {/* Top scroll progress hairline */}
+        <div className="absolute inset-x-0 top-0 z-30 h-px bg-border">
+          <motion.div
+            style={{ scaleX: progressScaleX, transformOrigin: "left center" }}
+            className="h-[2px] w-full -translate-y-px bg-brand"
+          />
+        </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-10">
-        {/* Header Row */}
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-foreground">
-              <span className="size-1.5 rounded-full bg-brand" />
-              What Prioris Solves
+        {/* Parallax subtle grid backdrop */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scale: gridScale, y: gridY }}
+          className="pointer-events-none absolute inset-0 bg-line-grid-subtle opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black_25%,transparent_100%)] will-change-transform"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-6 md:px-10 md:py-8">
+          {/* Header Row */}
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-foreground">
+                  <span className="size-1.5 rounded-full bg-brand" />
+                  What Prioris Solves
+                </span>
+                <span className="font-mono text-[10px] font-medium tabular-nums uppercase tracking-[0.2em] text-muted-foreground">
+                  {activeItem.index} / 0{CAPABILITIES.length}
+                </span>
+              </div>
+              <h2 className="mt-3 font-serif text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-4xl lg:text-[42px]">
+                From hidden endpoints to{" "}
+                <span className="inline-block rounded-sm bg-brand px-2.5 py-0.5 text-brand-foreground">
+                  audit-proof fixes.
+                </span>
+              </h2>
             </div>
-            <h2 className="mt-4 font-serif text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-              From hidden endpoints to{" "}
-              <span className="inline-block rounded-sm bg-brand px-2.5 py-0.5 text-brand-foreground">
-                audit-proof fixes.
-              </span>
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              Built directly on Cortex&apos;s backend capabilities—catching
-              exposed routes, pipeline leaks, multi-profile drift, and noisy
-              scan queues before they compound into breaches.
-            </p>
+
+            {/* Category Filter Pills (highlights active group during scroll too) */}
+            <div className="flex flex-wrap gap-1.5">
+              {CATEGORIES.map((cat) => {
+                const isSelected = category === cat.id;
+                const isScrollGroup =
+                  category === "all" && cat.id === activeItem.category;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => handleSelectCategory(cat.id)}
+                    className={cn(
+                      "cursor-pointer rounded-full border px-3 py-1 font-mono text-[10px] font-medium transition-colors",
+                      isSelected
+                        ? "border-foreground bg-foreground text-background"
+                        : isScrollGroup
+                          ? "border-brand-border bg-brand-subtle text-foreground"
+                          : "border-border bg-card text-muted-foreground hover:border-brand-border hover:text-foreground",
+                    )}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => {
-              const isActive = category === cat.id;
+          {/* 4×2 Architectural Capabilities Grid — active card sweeps sequentially on scroll */}
+          <div className="mt-6 grid grid-cols-1 border-l border-t border-border md:grid-cols-2 lg:grid-cols-4">
+            {CAPABILITIES.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = idx === activeIndex;
+              const isDimmed =
+                category !== "all" && item.category !== category;
+
               return (
                 <button
-                  key={cat.id}
+                  key={item.index}
                   type="button"
-                  onClick={() => setCategory(cat.id)}
+                  onClick={() => handleSelectCard(idx)}
+                  onMouseEnter={() => handleSelectCard(idx)}
                   className={cn(
-                    "cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors",
+                    "group relative flex cursor-pointer flex-col justify-between border-b border-r border-border p-4 text-left transition-all duration-200 md:p-5",
                     isActive
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border bg-card text-muted-foreground hover:border-brand-border hover:text-foreground",
+                      ? "z-10 bg-brand-subtle ring-1 ring-inset ring-brand-border"
+                      : isDimmed
+                        ? "bg-muted/40 opacity-40 hover:opacity-100"
+                        : "bg-card hover:bg-muted/50",
                   )}
                 >
-                  {cat.label}
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={cn(
+                          "rounded-sm border px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums transition-colors",
+                          isActive
+                            ? "border-brand-border bg-brand text-brand-foreground"
+                            : "border-border bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {item.index}
+                      </span>
+                      <span
+                        className={cn(
+                          "flex size-7 items-center justify-center rounded-md border transition-colors",
+                          isActive
+                            ? "border-brand-border bg-card text-foreground"
+                            : "border-border bg-background text-muted-foreground",
+                        )}
+                      >
+                        <Icon className="size-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-serif text-base font-bold leading-snug tracking-tight text-foreground">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-destructive">
+                      {item.problem}
+                    </p>
+                  </div>
+
+                  <div className="mt-3.5 border-t border-border/75 pt-2.5">
+                    <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      {item.tag}
+                    </span>
+                  </div>
                 </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Hairline-Ruled Architectural Capabilities Grid */}
-        <div className="mt-12 grid grid-cols-1 border-l border-t border-border md:grid-cols-2 lg:grid-cols-4">
-          {visible.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.article
-                key={item.index}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.42,
-                  delay: Math.min(idx * 0.04, 0.24),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative flex min-h-[270px] flex-col justify-between border-b border-r border-border bg-card p-6 transition-colors hover:bg-brand-subtle"
+          {/* Live Active Capability Spotlight Readout (crossfades smoothly on scroll) */}
+          <div className="mt-4 min-h-[76px] overflow-hidden rounded-lg border border-border bg-card px-5 py-3.5 shadow-token">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeItem.index}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col items-start justify-between gap-2 md:flex-row md:items-center md:gap-6"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-sm border border-border bg-muted px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-muted-foreground transition-colors group-hover:border-brand-border group-hover:bg-brand group-hover:text-brand-foreground">
-                      {item.index}
-                    </span>
-                    <span className="flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors group-hover:border-brand-border">
-                      <Icon className="size-4" aria-hidden="true" />
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 font-serif text-lg font-bold leading-snug tracking-tight text-foreground">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-destructive">
-                    {item.problem}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {item.solution}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-border/80 pt-3">
-                  <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground/75">
-                    {item.tag}
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <span className="rounded-sm bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold text-brand-foreground">
+                    {activeItem.index} // SOLVED
+                  </span>
+                  <span className="font-sans text-sm font-semibold text-foreground">
+                    {activeItem.title}
                   </span>
                 </div>
-              </motion.article>
-            );
-          })}
+                <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm md:text-right">
+                  {activeItem.solution}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
