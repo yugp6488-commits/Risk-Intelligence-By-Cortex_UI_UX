@@ -8,6 +8,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { Navbar } from "@/components/Navbar";
 import { PriorisHeroLogo } from "@/components/PriorisLogoMark";
 import { ScrollShowcase } from "@/components/ScrollShowcase";
+import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { DashboardShowcase } from "@/components/DashboardShowcase";
 import { CortexBotSection } from "@/components/CortexBotSection";
 import { ThreatMarqueeSection } from "@/components/ThreatMarqueeSection";
@@ -341,6 +342,9 @@ export default function HomePage() {
 
       {/* Scroll-driven layered exposure section with inner 3-bar -> full P emblem */}
       <ScrollShowcase />
+
+      {/* What Prioris Solves — endpoints, exposed routes, pipeline leaks, drift & Cortex backend safeguards */}
+      <CapabilitiesSection />
 
       {/* Client Dashboard Showcase Layer — distinct obsidian band with grid & scroll-synced accordion */}
       <DashboardShowcase />

@@ -15,6 +15,7 @@ import TicketStubFooter, {
 const FOOTER_SECTIONS: StubLink[] = [
   { label: "Intro", href: "/#top" },
   { label: "Architecture", href: "/#platform" },
+  { label: "Capabilities", href: "/#capabilities" },
   { label: "Dashboard", href: "/#solutions" },
   { label: "Cortex Bot", href: "/#cortex-bot" },
   { label: "Threat Surface", href: "/#threats" },
