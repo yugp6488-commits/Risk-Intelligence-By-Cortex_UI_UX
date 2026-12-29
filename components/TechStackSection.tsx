@@ -412,276 +412,276 @@ export function TechStackSection() {
         {/* Star-Pattern Rotating Orbit Stage — Green grid strictly localized around the logo & edges */}
         <div className="relative z-10 px-4 py-2 md:px-10">
           <div className="orbit-stage relative mx-auto hidden aspect-square w-full max-w-[440px] md:block">
-          {/* Localized light-green tinted shade + small 18px grid strictly framing the logo region */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,var(--brand-subtle)_0%,transparent_68%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-6 bg-line-grid-sm [mask-image:radial-gradient(circle_at_50%_50%,black_32%,transparent_70%)]"
-          />
-
-          {/* Center Core: Clean Prioris Main Logo (no pulsing green dots, no expensive backdrop blur) */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-            <div className="absolute size-36 rounded-full border border-border bg-card shadow-token" />
-            <div className="relative scale-[0.42]">
-              <PriorisHeroLogo showWordmark showPulse={false} />
-            </div>
-          </div>
-
-          {/* Inner Rotating Ring: 5-Point Agent Star (CW, text stays upright) */}
-          <div className="orbit-cw pointer-events-none absolute inset-0">
-            <svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 size-full overflow-visible"
-              aria-hidden="true"
-            >
-              <circle
-                cx="50"
-                cy="50"
-                r={INNER_R}
-                fill="none"
-                stroke="var(--foreground)"
-                strokeOpacity="0.16"
-                strokeWidth="0.24"
-                strokeDasharray="1.1 1.1"
-              />
-              {innerCoords.map((pt, i) => {
-                const nextStar = innerCoords[(i + 2) % innerCoords.length]!;
-                return (
-                  <line
-                    key={`star-${i}`}
-                    x1={pt.x}
-                    y1={pt.y}
-                    x2={nextStar.x}
-                    y2={nextStar.y}
-                    stroke="var(--foreground)"
-                    strokeOpacity="0.16"
-                    strokeWidth="0.2"
-                  />
-                );
-              })}
-            </svg>
-
-            {AGENT_NODES.map((node) => {
-              const pos = polarToPercent(node.angleDeg, INNER_R);
-              const isActive = selectedNode.id === node.id;
-
-              return (
-                <div
-                  key={node.id}
-                  style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-                  className="pointer-events-auto absolute z-20 -translate-x-1/2 -translate-y-1/2"
-                >
-                  <div className="orbit-counter-cw">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectNode(node)}
-                      onMouseEnter={() => handleSelectNode(node)}
-                      className={cn(
-                        "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
-                        isActive
-                          ? "border-foreground bg-card ring-1 ring-brand"
-                          : "border-brand-border bg-card hover:border-foreground",
-                      )}
-                    >
-                      <span className="block whitespace-nowrap font-sans text-[11px] font-semibold text-foreground">
-                        {node.label}
-                      </span>
-                      <span className="block whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
-                        {node.sublabel}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Outer Counter-Rotating Ring: 8 Infrastructure Nodes (CCW,  stays upright) */}
-          <div className="orbit-ccw pointer-events-none absolute inset-0">
-            <svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 size-full overflow-visible"
-              aria-hidden="true"
-            >
-              <circle
-                cx="50"
-                cy="50"
-                r={OUTER_R}
-                fill="none"
-                stroke="var(--foreground)"
-                strokeOpacity="0.18"
-                strokeWidth="0.22"
-                strokeDasharray="1.4 1.4"
-              />
-              {outerCoords.map((pt, i) => (
-                <line
-                  key={`spoke-${i}`}
-                  x1="50"
-                  y1="50"
-                  x2={pt.x}
-                  y2={pt.y}
-                  stroke="var(--foreground)"
-                  strokeOpacity="0.08"
-                  strokeWidth="0.16"
-                />
-              ))}
-            </svg>
-
-            {INFRA_NODES.map((node) => {
-              const pos = polarToPercent(node.angleDeg, OUTER_R);
-              const isActive = selectedNode.id === node.id;
-
-              return (
-                <div
-                  key={node.id}
-                  style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-                  className="pointer-events-auto absolute z-20 -translate-x-1/2 -translate-y-1/2"
-                >
-                  <div className="orbit-counter-ccw">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectNode(node)}
-                      onMouseEnter={() => handleSelectNode(node)}
-                      className={cn(
-
-
-                        "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
-                        isActive
-                          ? "border-foreground bg-card ring-1 ring-brand"
-                          : "border-border bg-card hover:border-foreground/60",
-                      )}
-                    >
-                      <span className="block whitespace-nowrap font-sans text-[11px] font-semibold text-foreground">
-                        {node.label}
-                      </span>
-                      <span className="block whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
-                        {node.sublabel}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Mobile Fallback: Compact localized grid behind logo + 2-column pills */}
-        <div className="relative mx-auto flex max-w-md flex-col items-center gap-6 md:hidden">
-          <div className="relative flex size-40 items-center justify-center rounded-full border border-border bg-card/90 backdrop-blur-md shadow-token">
+            {/* Localized light-green tinted shade + small 18px grid strictly framing the logo region */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 bg-line-grid-sm [mask-image:radial-gradient(circle_at_50%_50%,black_30%,transparent_72%)]"
+              className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,var(--brand-subtle)_0%,transparent_68%)]"
             />
-            <div className="scale-[0.4]">
-              <PriorisHeroLogo showWordmark showPulse={false} />
-            </div>
-          </div>
-          <div className="grid w-full grid-cols-2 gap-2">
-            {ALL_NODES.map((node) => {
-              const isActive = selectedNode.id === node.id;
-              return (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => handleSelectNode(node)}
-                  className={cn(
-                    "cursor-pointer rounded-md border px-3 py-2 text-left transition-colors",
-                    isActive
-                      ? "border-foreground bg-card ring-1 ring-brand"
-                      : "border-border bg-card/90",
-                  )}
-                >
-                  <span className="block font-sans text-xs font-semibold text-foreground">
-                    {node.label}
-                  </span>
-                  <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                    {node.sublabel}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Compact Active Node Readout */}
-        <div className="mx-auto mt-6 max-w-2xl rounded-md border border-border bg-card px-4 py-2.5 text-center shadow-token">
-          <span className="mr-2 inline-block rounded-sm bg-brand px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-foreground">
-            {selectedNode.label}
-          </span>
-          <span className="font-sans text-xs text-muted-foreground sm:text-sm">
-            {selectedNode.detail}
-          </span>
-        </div>
-      </div>
-
-      {/* Bottom 3 Spaced Auto-Scrolling Rolling Stack Bars (Frontend / Backend / ML & Intel) */}
-      <div
-        onMouseEnter={handleSlow}
-        onMouseLeave={handleResume}
-        className="relative z-10 space-y-3 border-t border-border bg-muted/30 px-4 py-5 md:px-10 md:py-6"
-      >
-        {STACK_BARS.map((bar, barIndex) => (
-          <div
-            key={bar.id}
-            className="relative flex items-stretch overflow-hidden rounded-md border border-border bg-card shadow-token"
-          >
-            {/* Animated auto-line sweeping from left edge across the bar */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
-            >
-              <div
-                ref={(el) => {
-                  sweepRefs.current[barIndex] = el;
-                }}
-                className="h-full w-1/3 bg-gradient-to-r from-transparent via-brand to-transparent"
-              />
-            </div>
+              className="pointer-events-none absolute -inset-6 bg-line-grid-sm [mask-image:radial-gradient(circle_at_50%_50%,black_32%,transparent_70%)]"
+            />
 
-            {/* Fixed Left Category Label */}
-            <div className="relative z-10 flex w-28 shrink-0 items-center border-r border-border bg-muted/50 px-4 py-3 sm:w-32 md:px-5">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground">
-                {bar.label}
-              </span>
-            </div>
-
-            {/* Rolling Marquee Window */}
-            <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_94%,transparent)]">
-              <div
-                ref={(el) => {
-                  trackRefs.current[barIndex] = el;
-                }}
-                className="flex w-max items-center py-3 will-change-transform"
-              >
-                {[0, 1].map((dup) => (
-                  <div
-                    key={dup}
-                    aria-hidden={dup === 1}
-                    className="flex shrink-0 items-center gap-5 px-3 whitespace-nowrap"
-                  >
-                    {bar.items.map((item) => (
-                      <React.Fragment key={`${bar.id}-${dup}-${item}`}>
-                        <span className="font-mono text-xs font-medium text-foreground/85">
-                          {item}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="text-foreground/25"
-                        >
-                          /
-                        </span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                ))}
+            {/* Center Core: Clean Prioris Main Logo (no pulsing green dots, no expensive backdrop blur) */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+              <div className="absolute size-36 rounded-full border border-border bg-card shadow-token" />
+              <div className="relative scale-[0.42]">
+                <PriorisHeroLogo showWordmark showPulse={false} />
               </div>
             </div>
+
+            {/* Inner  Ring: 5-Point Agent Star (CW, text stays upright) */}
+            <div className="orbit-cw pointer-events-none absolute inset-0">
+              <svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 size-full overflow-visible"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={INNER_R}
+                  fill="none"
+                  stroke="var(--foreground)"
+                  strokeOpacity="0.16"
+                  strokeWidth="0.24"
+                  strokeDasharray="1.1 1.1"
+                />
+                {innerCoords.map((pt, i) => {
+                  const nextStar = innerCoords[(i + 2) % innerCoords.length]!;
+                  return (
+                    <line
+                      key={`star-${i}`}
+                      x1={pt.x}
+                      y1={pt.y}
+                      x2={nextStar.x}
+                      y2={nextStar.y}
+                      stroke="var(--foreground)"
+                      strokeOpacity="0.16"
+                      strokeWidth="0.2"
+                    />
+                  );
+                })}
+              </svg>
+
+              {AGENT_NODES.map((node) => {
+                const pos = polarToPercent(node.angleDeg, INNER_R);
+                const isActive = selectedNode.id === node.id;
+
+                return (
+                  <div
+                    key={node.id}
+                    style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                    className="pointer-events-auto absolute z-20 -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <div className="orbit-counter-cw">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectNode(node)}
+                        onMouseEnter={() => handleSelectNode(node)}
+                        className={cn(
+                          "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
+                          isActive
+                            ? "border-foreground bg-card ring-1 ring-brand"
+                            : "border-brand-border bg-card hover:border-foreground",
+                        )}
+                      >
+                        <span className="block whitespace-nowrap font-sans text-[11px] font-semibold text-foreground">
+                          {node.label}
+                        </span>
+                        <span className="block whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
+                          {node.sublabel}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Outer Counter-Rotating Ring: 8 Infrastructure Nodes (CCW,  stays upright) */}
+            <div className="orbit-ccw pointer-events-none absolute inset-0">
+              <svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 size-full overflow-visible"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={OUTER_R}
+                  fill="none"
+                  stroke="var(--foreground)"
+                  strokeOpacity="0.18"
+                  strokeWidth="0.22"
+                  strokeDasharray="1.4 1.4"
+                />
+                {outerCoords.map((pt, i) => (
+                  <line
+                    key={`spoke-${i}`}
+                    x1="50"
+                    y1="50"
+                    x2={pt.x}
+                    y2={pt.y}
+                    stroke="var(--foreground)"
+                    strokeOpacity="0.08"
+                    strokeWidth="0.16"
+                  />
+                ))}
+              </svg>
+
+              {INFRA_NODES.map((node) => {
+                const pos = polarToPercent(node.angleDeg, OUTER_R);
+                const isActive = selectedNode.id === node.id;
+
+                return (
+                  <div
+                    key={node.id}
+                    style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                    className="pointer-events-auto absolute z-20 -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <div className="orbit-counter-ccw">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectNode(node)}
+                        onMouseEnter={() => handleSelectNode(node)}
+                        className={cn(
+
+
+                          "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
+                          isActive
+                            ? "border-foreground bg-card ring-1 ring-brand"
+                            : "border-border bg-card hover:border-foreground/60",
+                        )}
+                      >
+                        <span className="block whitespace-nowrap font-sans text-[11px] font-semibold text-foreground">
+                          {node.label}
+                        </span>
+                        <span className="block whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
+                          {node.sublabel}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        ))}
-      </div>
+
+          {/* Mobile Fallback: Compact localized grid behind logo + 2-column pills */}
+          <div className="relative mx-auto flex max-w-md flex-col items-center gap-6 md:hidden">
+            <div className="relative flex size-40 items-center justify-center rounded-full border border-border bg-card/90 backdrop-blur-md shadow-token">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-8 -z-10 bg-line-grid-sm [mask-image:radial-gradient(circle_at_50%_50%,black_30%,transparent_72%)]"
+              />
+              <div className="scale-[0.4]">
+                <PriorisHeroLogo showWordmark showPulse={false} />
+              </div>
+            </div>
+            <div className="grid w-full grid-cols-2 gap-2">
+              {ALL_NODES.map((node) => {
+                const isActive = selectedNode.id === node.id;
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    onClick={() => handleSelectNode(node)}
+                    className={cn(
+                      "cursor-pointer rounded-md border px-3 py-2 text-left transition-colors",
+                      isActive
+                        ? "border-foreground bg-card ring-1 ring-brand"
+                        : "border-border bg-card/90",
+                    )}
+                  >
+                    <span className="block font-sans text-xs font-semibold text-foreground">
+                      {node.label}
+                    </span>
+                    <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                      {node.sublabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Compact Active Node Readout */}
+          <div className="mx-auto mt-6 max-w-2xl rounded-md border border-border bg-card px-4 py-2.5 text-center shadow-token">
+            <span className="mr-2 inline-block rounded-sm bg-brand px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-foreground">
+              {selectedNode.label}
+            </span>
+            <span className="font-sans text-xs text-muted-foreground sm:text-sm">
+              {selectedNode.detail}
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom 3 Spaced Auto-Scrolling Rolling Stack Bars (Frontend / Backend / ML & Intel) */}
+        <div
+          onMouseEnter={handleSlow}
+          onMouseLeave={handleResume}
+          className="relative z-10 space-y-3 border-t border-border bg-muted/30 px-4 py-5 md:px-10 md:py-6"
+        >
+          {STACK_BARS.map((bar, barIndex) => (
+            <div
+              key={bar.id}
+              className="relative flex items-stretch overflow-hidden rounded-md border border-border bg-card shadow-token"
+            >
+              {/* Animated auto-line sweeping from left edge across the bar */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+              >
+                <div
+                  ref={(el) => {
+                    sweepRefs.current[barIndex] = el;
+                  }}
+                  className="h-full w-1/3 bg-gradient-to-r from-transparent via-brand to-transparent"
+                />
+              </div>
+
+              {/* Fixed Left Category Label */}
+              <div className="relative z-10 flex w-28 shrink-0 items-center border-r border-border bg-muted/50 px-4 py-3 sm:w-32 md:px-5">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground">
+                  {bar.label}
+                </span>
+              </div>
+
+              {/* Rolling Marquee Window */}
+              <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_94%,transparent)]">
+                <div
+                  ref={(el) => {
+                    trackRefs.current[barIndex] = el;
+                  }}
+                  className="flex w-max items-center py-3 will-change-transform"
+                >
+                  {[0, 1].map((dup) => (
+                    <div
+                      key={dup}
+                      aria-hidden={dup === 1}
+                      className="flex shrink-0 items-center gap-5 px-3 whitespace-nowrap"
+                    >
+                      {bar.items.map((item) => (
+                        <React.Fragment key={`${bar.id}-${dup}-${item}`}>
+                          <span className="font-mono text-xs font-medium text-foreground/85">
+                            {item}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="text-foreground/25"
+                          >
+                            /
+                          </span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
