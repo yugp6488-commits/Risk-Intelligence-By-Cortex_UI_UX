@@ -219,23 +219,23 @@ export function ClientFeedback() {
     mass: 0.35,
   });
 
-  // 3 Bento rows roll smoothly upward & vanish one after another on scroll
-  const row1Y = useTransform(smoothScroll, [0, 0.34], [0, -140]);
-  const row1Opacity = useTransform(smoothScroll, [0.06, 0.3], [1, 0]);
-  const row1Scale = useTransform(smoothScroll, [0.06, 0.32], [1, 0.94]);
+  // 3 Bento rows hold briefly at entry, then roll smoothly upward & vanish with generous spacing
+  const row1Y = useTransform(smoothScroll, [0.08, 0.36], [0, -140]);
+  const row1Opacity = useTransform(smoothScroll, [0.12, 0.34], [1, 0]);
+  const row1Scale = useTransform(smoothScroll, [0.12, 0.34], [1, 0.94]);
 
-  const row2Y = useTransform(smoothScroll, [0.14, 0.5], [0, -160]);
-  const row2Opacity = useTransform(smoothScroll, [0.22, 0.48], [1, 0]);
-  const row2Scale = useTransform(smoothScroll, [0.22, 0.48], [1, 0.94]);
+  const row2Y = useTransform(smoothScroll, [0.22, 0.52], [0, -160]);
+  const row2Opacity = useTransform(smoothScroll, [0.28, 0.5], [1, 0]);
+  const row2Scale = useTransform(smoothScroll, [0.28, 0.5], [1, 0.94]);
 
-  const row3Y = useTransform(smoothScroll, [0.28, 0.66], [0, -180]);
-  const row3Opacity = useTransform(smoothScroll, [0.38, 0.64], [1, 0]);
-  const row3Scale = useTransform(smoothScroll, [0.38, 0.64], [1, 0.94]);
+  const row3Y = useTransform(smoothScroll, [0.36, 0.68], [0, -180]);
+  const row3Opacity = useTransform(smoothScroll, [0.44, 0.66], [1, 0]);
+  const row3Scale = useTransform(smoothScroll, [0.44, 0.66], [1, 0.94]);
 
-  // "Bugs need to be fixed before deploy." rises to take over the right area
-  const takeOverOpacity = useTransform(smoothScroll, [0.56, 0.74, 1], [0, 1, 1]);
-  const takeOverY = useTransform(smoothScroll, [0.56, 0.76], [42, 0]);
-  const takeOverScale = useTransform(smoothScroll, [0.56, 0.76], [0.96, 1]);
+  // "Bugs need to be fixed before deploy." rises and holds comfortably through the end
+  const takeOverOpacity = useTransform(smoothScroll, [0.6, 0.76, 1], [0, 1, 1]);
+  const takeOverY = useTransform(smoothScroll, [0.6, 0.78], [42, 0]);
+  const takeOverScale = useTransform(smoothScroll, [0.6, 0.78], [0.96, 1]);
 
   const progressScaleX = useTransform(smoothScroll, [0, 1], [0, 1]);
 
@@ -243,7 +243,7 @@ export function ClientFeedback() {
     <section
       id="why-prioris"
       ref={sectionRef}
-      className="relative h-[260vh] w-full border-b border-border bg-background text-foreground"
+      className="relative h-[380vh] w-full border-b border-border bg-background text-foreground"
     >
       {/* Sticky full-height split stage */}
       <div className="sticky top-20 flex h-[calc(100vh-5rem)] w-full flex-col overflow-hidden">
