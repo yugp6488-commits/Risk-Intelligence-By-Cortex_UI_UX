@@ -25,23 +25,21 @@ const FOOTER_SECTIONS: StubLink[] = [
 
 const FOOTER_LINK_GROUPS: StubLinkGroup[] = [
   {
-    title: "Platform",
+    title: "Connect us",
     links: [
-      { label: "Exposure Engine", href: "/#platform" },
-      { label: "Client Dashboard", href: "/#solutions" },
-      { label: "Cortex Bot Guide", href: "/#cortex-bot" },
-      { label: "Threat Feed", href: "/#threats" },
-      { label: "Architecture Stack", href: "/#tech-stack" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "LinkedIn", href: "#" },
+      { label: "About Cortex", href: "#" },
+      { label: "GitHub", href: "#" },
+      { label: "Microsoft Teams", href: "#" },
+      { label: "Instagram", href: "#" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About Cortex (TBD)", href: "#" },
       { label: "Security & Trust (TBD)", href: "#" },
-      { label: "GitHub (TBD)", href: "#" },
-      { label: "LinkedIn (TBD)", href: "#" },
+      { label: "Docs (TBD)", href: "#" },
+      { label: "Pricing", href: "/pricing" },
       { label: "X / Twitter (TBD)", href: "#" },
       { label: "Contact (TBD)", href: "#" },
     ],
