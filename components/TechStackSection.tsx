@@ -430,7 +430,7 @@ export function TechStackSection() {
               </div>
             </div>
 
-            {/* Inner  Ring: 5-Point Agent Star (CW, text stays upright) */}
+            {/* Inner  Ring: 5-Point Star (CW, text stays upright) */}
             <div className="orbit-cw pointer-events-none absolute inset-0">
               <svg
                 viewBox="0 0 100 100"
