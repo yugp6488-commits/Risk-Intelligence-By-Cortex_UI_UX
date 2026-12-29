@@ -183,7 +183,7 @@ export function CortexBotSection() {
     <section
       id="cortex-bot"
       ref={sectionRef}
-      className="relative h-[250vh] w-full border-b border-border bg-background"
+      className="relative h-[380vh] w-full border-b border-border bg-background"
     >
       <motion.div
         style={{ backgroundColor: bgShade }}

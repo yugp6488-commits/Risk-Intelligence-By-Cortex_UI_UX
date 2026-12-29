@@ -2,6 +2,13 @@
 
 import * as React from "react";
 import gsap from "gsap";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { PriorisHeroLogo } from "@/components/PriorisLogoMark";
@@ -231,9 +238,42 @@ export function TechStackSection() {
   const trackRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const sweepRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const tweensRef = React.useRef<gsap.core.Tween[]>([]);
+  const manualPickRef = React.useRef(false);
   const [selectedNode, setSelectedNode] = React.useState<OrbitNode>(
-    AGENT_NODES[3]!,
+    AGENT_NODES[0]!,
   );
+
+  // Extended pinned scroll walkthrough cycling through the 5 LangGraph agents
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+  const progressScaleX = useTransform(smoothScroll, [0, 1], [0, 1]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (manualPickRef.current) return;
+    const idx = Math.min(
+      AGENT_NODES.length - 1,
+      Math.max(0, Math.floor(latest * AGENT_NODES.length)),
+    );
+    const nextAgent = AGENT_NODES[idx]!;
+    if (selectedNode.id !== nextAgent.id) {
+      setSelectedNode(nextAgent);
+    }
+  });
+
+  const handleSelectNode = (node: OrbitNode) => {
+    manualPickRef.current = true;
+    setSelectedNode(node);
+    window.setTimeout(() => {
+      manualPickRef.current = false;
+    }, 1400);
+  };
 
   React.useEffect(() => {
     const section = sectionRef.current;
@@ -341,28 +381,37 @@ export function TechStackSection() {
     <section
       id="tech-stack"
       ref={sectionRef}
-      className="relative w-full overflow-hidden border-b border-border bg-background text-foreground"
+      className="relative h-[300vh] w-full border-b border-border bg-background text-foreground"
     >
-      {/* Layer Header (compact height) */}
-      <div className="relative z-10 px-6 pt-12 pb-6 text-center md:px-10 md:pt-14 md:pb-8">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
-          04 // Tech Stack
-        </p>
-        <h2 className="mt-3 font-serif text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          Built on the{" "}
-          <span className="inline-block rounded-sm bg-brand px-2.5 py-0.5 text-brand-foreground">
-            Prioris stack.
-          </span>
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Five autonomous LangGraph agents and core security infrastructure
-          orbiting the Prioris engine.
-        </p>
-      </div>
+      <div className="sticky top-20 flex min-h-[calc(100vh-5rem)] w-full flex-col justify-between overflow-hidden bg-background">
+        {/* Top scroll progress hairline */}
+        <div className="absolute inset-x-0 top-0 z-30 h-px bg-border">
+          <motion.div
+            style={{ scaleX: progressScaleX, transformOrigin: "left center" }}
+            className="h-[2px] w-full -translate-y-px bg-brand"
+          />
+        </div>
 
-      {/* Star-Pattern Rotating Orbit Stage — Green grid strictly localized around the logo & edges */}
-      <div className="relative z-10 px-4 pt-2 pb-8 md:px-10 md:pb-10">
-        <div className="orbit-stage relative mx-auto hidden aspect-square w-full max-w-[520px] md:block">
+        {/* Layer Header (compact height) */}
+        <div className="relative z-10 px-6 pt-8 pb-3 text-center md:px-10 md:pt-10 md:pb-4">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
+            04 // Tech Stack
+          </p>
+          <h2 className="mt-2 font-serif text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
+            Built on the{" "}
+            <span className="inline-block rounded-sm bg-brand px-2.5 py-0.5 text-brand-foreground">
+              Prioris stack.
+            </span>
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            Scroll to step through the five autonomous LangGraph agents orbiting
+            the Prioris engine.
+          </p>
+        </div>
+
+        {/* Star-Pattern Rotating Orbit Stage — Green grid strictly localized around the logo & edges */}
+        <div className="relative z-10 px-4 py-2 md:px-10">
+          <div className="orbit-stage relative mx-auto hidden aspect-square w-full max-w-[440px] md:block">
           {/* Localized light-green tinted shade + small 18px grid strictly framing the logo region */}
           <div
             aria-hidden="true"
@@ -428,8 +477,8 @@ export function TechStackSection() {
                   <div className="orbit-counter-cw">
                     <button
                       type="button"
-                      onClick={() => setSelectedNode(node)}
-                      onMouseEnter={() => setSelectedNode(node)}
+                      onClick={() => handleSelectNode(node)}
+                      onMouseEnter={() => handleSelectNode(node)}
                       className={cn(
                         "cursor-pointer rounded-md border px-2.5 py-1.5 text-center transition-colors shadow-token",
                         isActive
@@ -494,8 +543,8 @@ export function TechStackSection() {
                   <div className="orbit-counter-ccw">
                     <button
                       type="button"
-                      onClick={() => setSelectedNode(node)}
-                      onMouseEnter={() => setSelectedNode(node)}
+                      onClick={() => handleSelectNode(node)}
+                      onMouseEnter={() => handleSelectNode(node)}
                       className={cn(
 
 
@@ -537,7 +586,7 @@ export function TechStackSection() {
                 <button
                   key={node.id}
                   type="button"
-                  onClick={() => setSelectedNode(node)}
+                  onClick={() => handleSelectNode(node)}
                   className={cn(
                     "cursor-pointer rounded-md border px-3 py-2 text-left transition-colors",
                     isActive
@@ -632,6 +681,7 @@ export function TechStackSection() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );
