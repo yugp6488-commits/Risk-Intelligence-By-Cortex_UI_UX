@@ -118,7 +118,7 @@ export function Navbar({ revealed = true }: NavbarProps) {
             </Link>
           </motion.div>
           <Link
-            href="/#login"
+            href="/login"
             className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             Log in
