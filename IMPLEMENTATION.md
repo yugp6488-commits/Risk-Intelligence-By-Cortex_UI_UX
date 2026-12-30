@@ -9,7 +9,7 @@ A clean, modular Next.js landing & pricing frontend for **Prioris by Cortex**.
 - **Fonts:** Geist, Geist Mono, Zilla Slab (`next/font/google`)
 - **Motion & Effects:** Motion (`motion/react`), GSAP, WebGL Glyph Shader, Lucide Icons, `canvas-confetti`, `@number-flow/react`
 
-## 2. Pages & Section Flow
+## 2. Pages & Section Flow    
 
 ### Landing Page (`/`) — [app/page.tsx](app/page.tsx)
 1. **Loading Screen** — Smooth WebGL glyph wave shader (green → red exposure bands → green), Zilla Slab headline, scroll locked until text settles, then **scroll to enter** with choreographed hero reveal.
