@@ -37,7 +37,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
   const triggerExit = React.useCallback(() => {
     if (exitingRef.current || !overlayRef.current) return;
     exitingRef.current = true;
-    // Pause WebGL shader while sliding the overlay away so the glide is locked 60/120fps
+    // overlay away so the glide is locked 60/120fps
     setShaderPaused(true);
 
     const tl = gsap.timeline({

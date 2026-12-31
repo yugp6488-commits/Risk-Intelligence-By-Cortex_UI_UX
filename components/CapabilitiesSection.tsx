@@ -45,7 +45,7 @@ const CAPABILITIES: readonly CapabilityItem[] = [
   {
     index: "01",
     category: "discovery",
-    title: "Endpoint Discovery & Scanning",
+    title: "Endpoint Discovery &Scanning",
     problem: "Hidden APIs and shadow AI routes slip past manual inventories.",
     solution:
       "Continuously maps endpoints across repos, cloud, and runtime—then runs automated SAST, DAST, and container checks against every active surface.",
